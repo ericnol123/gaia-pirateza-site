@@ -8,504 +8,325 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="theme-color" content="#1b1650">
-<meta name="description" content="Gaïa Pirateza, muralist and painter based in Utila, Honduras. Sea deities, ocean life and portraits painted on walls in Honduras, Mexico, France, Spain, Portugal and Italy. Commissions open.">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Gaïa Pirateza, muralist and painter based in Utila, Honduras. Personal murals, commissioned work and canvases in Honduras, Mexico, France, Spain, Portugal and Italy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Caveat:wght@500;600&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;1,6..12,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Gaïa's palette, from her walls: violet-indigo depths, lagoon turquoise with white foam, hibiscus magenta, fish gold */
-  --deep:#1b1650;
-  --deeper:#110d38;
-  --turquoise:#4fe3d2;
-  --lagoon:#1d9ca3;
-  --foam:#f6f8f4;
-  --mist:rgba(246,248,244,.72);
-  --line:rgba(246,248,244,.16);
-  --magenta:#e45a9c;
-  --gold:#f3c45a;
-  --violet:#8d6cf0;
-  --display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  --hand:'Caveat','Segoe Script','Bradley Hand',cursive;
-  --body:'Nunito Sans',ui-sans-serif,system-ui,sans-serif;
-  --blob:28px 64px 30px 56px;
-  --blob2:60px 26px 54px 30px;
-  /* layout: one long dive. Her painted water tiles the whole page under everything; sections float on it like walls on a street. */
-  --measure:1180px;
-  --gutter:clamp(16px,4vw,48px);
-  color-scheme:dark;
+  /* gallery white: the paintings carry the colour, the page stays out of the way */
+  --paper:#ffffff;
+  --paper2:#f6f5f2;
+  --ink:#151515;
+  --muted:#707070;
+  --line:#e4e2dd;
+  --accent:#1d9ca3;
+  --sans:'Manrope',ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  /* layout: one column, 1240px measure, generous white space, three-up grids that stack on phones */
+  --measure:1240px;
+  --gutter:clamp(18px,4vw,56px);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--deep);color:var(--foam);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(images/water-foam.jpg) center/900px repeat;opacity:.14;pointer-events:none}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 0%,rgba(79,227,210,.08),transparent 70%),linear-gradient(to bottom,rgba(27,22,80,.2),rgba(17,13,56,.65));pointer-events:none}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{width:min(var(--measure),100% - 2*var(--gutter));margin-inline:auto}
-.hand{font-family:var(--hand);font-weight:600;font-size:1.45rem;color:var(--gold);letter-spacing:.01em;line-height:1.1}
-.hand.tq{color:var(--turquoise)}.hand.mg{color:var(--magenta)}.hand.vi{color:#b8a5ff}
-em.i{font-style:italic;font-weight:300;color:var(--turquoise)}
-.lede{font-size:1.15rem;color:var(--mist);max-width:60ch;font-weight:300}
-.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.5rem;border-radius:999px;border:1px solid var(--line);background:rgba(17,13,56,.35);text-decoration:none;font-family:var(--body);font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .25s ease,background .25s ease,border-color .25s ease;backdrop-filter:blur(6px)}
-.btn:hover{transform:translateY(-2px);border-color:var(--turquoise)}
-.btn.primary{background:var(--turquoise);color:var(--deeper);border-color:var(--turquoise)}
-.btn.primary:hover{background:#7aeee1}
-.btn svg{width:18px;height:18px}
-.wave{display:block;width:100%;height:34px;overflow:visible}
-.wave path{fill:none;stroke:var(--turquoise);stroke-width:1.5;stroke-linecap:round;opacity:.7}
+.label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.link{text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
+.link:hover{border-color:var(--ink)}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px var(--gutter);background:linear-gradient(to bottom,rgba(17,13,56,.82),rgba(17,13,56,.45));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.scrolled{border-bottom-color:var(--line)}
-.brand{font-family:var(--hand);font-weight:600;font-size:1.65rem;text-decoration:none;color:var(--foam);line-height:1}
-.brand span{color:var(--turquoise)}
-.nav ul{list-style:none;display:flex;gap:1.5rem;margin:0;padding:0}
-.nav ul a{text-decoration:none;font-size:.86rem;letter-spacing:.06em;color:var(--mist);transition:color .2s}
-.nav ul a:hover{color:var(--foam)}
-.nav .btn{padding:.55rem 1.05rem;font-size:.72rem}
-@media (max-width:760px){.nav ul{display:none}}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.brand{text-decoration:none;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.nav ul{list-style:none;display:flex;gap:1.6rem;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:900px){.nav ul{display:none}}
 
-/* hero slideshow */
-.hero{position:relative;min-height:clamp(560px,88vh,900px);overflow:hidden;isolation:isolate;display:flex}
-.slides{position:absolute;inset:0;z-index:-2}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+/* hero */
+.hero{padding:clamp(28px,5vw,56px) 0 0}
+.hero-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:clamp(20px,3vw,36px)}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:300;letter-spacing:-.02em}
+.hero .tag{font-size:1.05rem;color:var(--muted);font-weight:300;max-width:38ch}
+@media (max-width:760px){.hero-head{grid-template-columns:1fr}}
+.slides{position:relative;aspect-ratio:16/9;max-height:78vh;overflow:hidden;background:var(--paper2)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
 .slides img.on{opacity:1}
-@media (prefers-reduced-motion:no-preference){.slides img.on{animation:drift 9s ease-out forwards}}
-@keyframes drift{from{transform:scale(1.1)}to{transform:scale(1.0)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(17,13,56,.96) 0%,rgba(17,13,56,.55) 38%,rgba(17,13,56,.15) 70%,rgba(17,13,56,.35) 100%)}
-.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px;padding-bottom:clamp(40px,7vh,80px)}
-.hero h1{font-size:clamp(3rem,8vw,6.8rem);font-weight:300;max-width:12ch;text-shadow:0 2px 6px rgba(17,13,56,.7),0 0 30px rgba(17,13,56,.6)}
-.hero h1 em{font-style:italic;color:var(--turquoise);font-weight:300}
-.hero .kick{margin-bottom:1rem;display:inline-block;align-self:flex-start;padding:.3rem 1rem .4rem;border-radius:999px;background:rgba(17,13,56,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,196,90,.35);text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.hero .lede{margin-top:1.2rem;text-shadow:0 1px 4px rgba(17,13,56,.8)}
-.hero .cta{display:flex;gap:.8rem;margin-top:1.8rem;flex-wrap:wrap}
-.slide-cap{position:absolute;right:var(--gutter);bottom:clamp(40px,7vh,80px);text-align:right;max-width:40%}
-.slide-cap .hand{display:block;font-size:1.6rem;color:var(--foam)}
-.slide-cap small{display:block;color:var(--mist);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-top:.1rem}
-.dots{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.9rem}
-.dots button{width:30px;height:4px;border-radius:2px;border:0;background:rgba(246,248,244,.3);cursor:pointer;padding:0;transition:background .3s}
-.dots button.on{background:var(--turquoise)}
-@media (max-width:860px){.slide-cap{position:static;text-align:left;max-width:none;margin-top:1.6rem}.dots{justify-content:flex-start}.hero{min-height:92vh}}
-
-/* marquee */
-.marquee{overflow:hidden;padding:16px 0;border-block:1px solid var(--line);background:rgba(17,13,56,.5)}
-.marquee .track{display:flex;gap:2.5rem;width:max-content;animation:slide 40s linear infinite;font-family:var(--hand);font-weight:500;font-size:1.5rem;color:var(--mist);white-space:nowrap}
-.marquee .track span::before{content:"~";color:var(--turquoise);margin-right:2.5rem}
-@keyframes slide{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+.slide-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0 0;font-size:.82rem;color:var(--muted)}
+.slide-bar b{font-weight:500;color:var(--ink)}
+.dots{display:flex;gap:.45rem}
+.dots button{width:22px;height:2px;border:0;background:var(--line);padding:0;cursor:pointer}
+.dots button.on{background:var(--ink)}
 
 /* sections */
-section{padding:clamp(72px,10vw,120px) 0;position:relative}
-.sec-head{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
-.sec-head h2{font-size:clamp(2.6rem,6vw,4.8rem);margin-top:.3rem}
-.sec-head p{color:var(--mist);max-width:44ch;font-weight:300}
+section{padding:clamp(56px,8vw,104px) 0}
+section.alt{background:var(--paper2)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3rem;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:300;margin-top:.6rem}
+.sec-head p{color:var(--muted);max-width:48ch;font-weight:300}
 @media (max-width:760px){.sec-head{grid-template-columns:1fr}}
 
-/* stories */
-.story{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(28px,4vw,56px) 0}
-.story+.story{border-top:1px solid var(--line)}
-.story:nth-child(even){grid-template-columns:.85fr 1.15fr}
-.story:nth-child(even) .story-art{order:2}
-.story-art{position:relative}
-.story-art figure{margin:0;cursor:zoom-in;overflow:hidden;border-radius:var(--blob)}
-.story:nth-child(even) .story-art figure.main{border-radius:var(--blob2)}
-.story-art img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.story-art figure:hover img{transform:scale(1.035)}
-.story-art .main{aspect-ratio:4/3}
-.story-art .main.tall{aspect-ratio:3/3.6}
-.story-art .side{position:absolute;right:-6%;bottom:-8%;width:38%;aspect-ratio:3/4;border:5px solid var(--deep);box-shadow:0 20px 60px rgba(0,0,0,.5);border-radius:18px 40px 18px 40px}
-.story:nth-child(even) .story-art .side{right:auto;left:-6%}
-.story-text .where{font-family:var(--hand);font-size:1.35rem;color:var(--gold);display:flex;gap:.7rem;align-items:center}
-.story-text .where::before{content:"";width:26px;height:1px;background:var(--gold)}
-.story-text h3{font-size:clamp(2.2rem,4.4vw,3.6rem);margin:.4rem 0 1rem;font-style:italic;font-weight:400}
-.story-text p{color:var(--mist);font-weight:300;max-width:52ch}
-.story-text p+p{margin-top:.9rem}
-.story-text .note{margin-top:1.2rem;font-size:.9rem;color:var(--foam);display:flex;gap:.6rem;align-items:flex-start}
-.story-text .note svg{flex:none;width:16px;height:16px;margin-top:.3rem;color:var(--turquoise)}
-@media (max-width:860px){.story,.story:nth-child(even){grid-template-columns:1fr}.story:nth-child(even) .story-art{order:0}.story-art .side{right:4%;bottom:-6%}.story:nth-child(even) .story-art .side{left:auto;right:4%}.story-text{padding-top:2rem}}
+/* work grids */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,32px) clamp(14px,2vw,24px)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.grid.five{grid-template-columns:repeat(5,1fr)}
+.work{cursor:zoom-in;text-decoration:none}
+.work .ph{aspect-ratio:4/5;overflow:hidden;background:var(--paper2)}
+.work.wide .ph{aspect-ratio:3/2}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.work:hover img{transform:scale(1.03)}
+.work .cap{padding-top:.7rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font-size:.9rem}
+.work .cap b{font-weight:500}
+.work .cap span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.work .story{display:none}
+@media (max-width:860px){.grid,.grid.four,.grid.five{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.grid,.grid.four,.grid.five{grid-template-columns:1fr}.work .ph{aspect-ratio:4/4.6}}
 
-/* canvases: she swims in her own water here */
-.reef{background:url(images/water-foam.jpg) center/1100px repeat;isolation:isolate}
-.reef::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(17,13,56,.85),rgba(27,22,80,.72) 40%,rgba(17,13,56,.9))}
-.scroller{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gutter) 28px;scrollbar-width:thin;scrollbar-color:var(--violet) transparent}
-.scroller>*{min-width:0}
-.canvas{flex:0 0 min(78vw,420px);scroll-snap-align:start;cursor:zoom-in}
-.canvas figure{margin:0}
-.canvas .frame{aspect-ratio:3/3.7;overflow:hidden;border-radius:var(--blob);background:rgba(17,13,56,.7);box-shadow:0 24px 60px rgba(0,0,0,.45);padding:10px}
-.canvas .frame img{width:100%;height:100%;object-fit:cover;border-radius:22px 50px 24px 44px;transition:transform .8s ease}
-.canvas:hover .frame img{transform:scale(1.03)}
-.canvas figcaption{margin-top:.9rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-.canvas figcaption b{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.5rem}
-.canvas figcaption span{font-size:.8rem;color:var(--mist)}
-.controls{display:flex;gap:.6rem;justify-content:flex-end}
-.controls button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(17,13,56,.5);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,background .2s}
-.controls button:hover{border-color:var(--turquoise);background:rgba(79,227,210,.12)}
-.controls svg{width:18px;height:18px}
-
-/* commissions grid */
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
-.card{position:relative;overflow:hidden;border-radius:26px;cursor:zoom-in;background:rgba(17,13,56,.5)}
-.card:nth-child(3n+1){border-radius:var(--blob)}.card:nth-child(3n+2){border-radius:var(--blob2)}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:scale(1.04)}
-.card .cap{position:absolute;inset:auto 0 0 0;padding:2.4rem 1.3rem 1.1rem;background:linear-gradient(to top,rgba(17,13,56,.94),transparent);font-size:.9rem}
-.card .cap b{display:block;font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.1}
-.card .cap span{color:var(--mist);font-size:.8rem}
-.c6{grid-column:span 6;aspect-ratio:16/10}
-.c4{grid-column:span 4;aspect-ratio:4/3.4}
-.c3{grid-column:span 3;aspect-ratio:3/3.6}
-.c8{grid-column:span 8;aspect-ratio:16/9}
-@media (max-width:860px){.c6,.c8{grid-column:span 12}.c4{grid-column:span 6}.c3{grid-column:span 6}}
-@media (max-width:480px){.c4,.c3{grid-column:span 12;aspect-ratio:4/3}}
-
-/* in motion */
-.motion{background:url(images/water-purple.jpg) center/700px repeat;isolation:isolate}
-.motion::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(17,13,56,.9),rgba(27,22,80,.78) 50%,rgba(17,13,56,.92))}
-.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.clip{border-radius:var(--blob);overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative}
+/* videos */
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);align-items:start}
+.clip{margin:0}
 .clip video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
-.clip.square video{aspect-ratio:840/718}
-.clips{align-items:start}
-.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .9rem;background:linear-gradient(to top,rgba(17,13,56,.9),transparent);font-family:var(--hand);font-size:1.3rem;color:var(--foam);pointer-events:none}
+.clip.square video{aspect-ratio:720/616}
+.clip figcaption{padding-top:.6rem;font-size:.85rem;color:var(--muted)}
 @media (max-width:860px){.clips{grid-template-columns:repeat(2,1fr)}}
 
-/* process strip + steps */
-.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:2.4rem}
-.strip figure{margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:18px 40px 18px 40px;cursor:zoom-in}
-.strip figure:nth-child(even){border-radius:40px 18px 40px 18px}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.strip figure:hover img{transform:scale(1.04)}
-@media (max-width:860px){.strip{grid-template-columns:repeat(3,1fr)}}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:step}
-.step{padding:1.4rem 1.2rem 1.6rem;border:1px solid var(--line);border-radius:22px 40px 22px 40px;background:rgba(17,13,56,.45);position:relative;overflow:hidden}
-.step::before{counter-increment:step;content:counter(step);font-family:var(--hand);font-weight:600;font-size:2.6rem;color:var(--gold);display:block;line-height:1;margin-bottom:.6rem}
-.step h4{font-size:1.55rem;margin:0 0 .4rem;font-weight:500}
-.step p{font-size:.92rem;color:var(--mist);font-weight:300}
-.step.lock{border-color:rgba(243,196,90,.5)}
-.step.lock::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--gold)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;counter-reset:step}
+.step{border-top:1px solid var(--ink);padding-top:1rem}
+.step::before{counter-increment:step;content:"0" counter(step);display:block;font-size:.72rem;letter-spacing:.2em;color:var(--muted);margin-bottom:.8rem}
+.step h4{font-size:1rem;font-weight:500;margin-bottom:.4rem}
+.step p{font-size:.9rem;color:var(--muted);font-weight:300}
 @media (max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
 
-/* quote */
-.quote{background:url(images/water-foam.jpg) center/1100px repeat;isolation:isolate}
-.quote::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(17,13,56,.92),rgba(27,22,80,.8) 50%,rgba(17,13,56,.94))}
-.quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:start}
-.quote-grid h2{font-size:clamp(2.4rem,5vw,4rem);margin-top:.3rem}
-.quote-grid .lede{margin-top:1rem}
-.form{display:grid;gap:1rem;grid-template-columns:1fr 1fr;padding:clamp(18px,3vw,32px);border-radius:var(--blob);background:rgba(17,13,56,.55);border:1px solid var(--line)}
-.field{display:grid;gap:.4rem}
+/* about */
+.about-grid{display:grid;grid-template-columns:2fr 3fr;gap:clamp(28px,5vw,80px);align-items:start}
+.about-grid img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.about-grid h2{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:300;margin:.6rem 0 1.4rem}
+.about-grid p{color:#333;font-weight:300;max-width:60ch}
+.about-grid p+p{margin-top:1rem}
+.about-grid blockquote{margin:1.6rem 0;padding-left:1.2rem;border-left:1px solid var(--ink);font-size:1.25rem;line-height:1.4;font-weight:300}
+.places{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.6rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.about-grid img{max-width:420px}}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.contact-grid h2{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:300;margin:.6rem 0 1rem}
+.contact-grid .lede{color:var(--muted);font-weight:300;max-width:46ch}
+.contact-list{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:.9rem}
+.contact-list li{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:.8rem 0;border-top:1px solid var(--line);font-size:.95rem}
+.contact-list li span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:.25rem}
+.contact-list a{text-decoration:none}
+.contact-list a:hover{color:var(--accent)}
+.form{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.field{display:grid;gap:.35rem}
 .field.full{grid-column:1/-1}
-.field label{font-family:var(--hand);font-size:1.2rem;color:var(--turquoise)}
-.field input,.field select,.field textarea{width:100%;padding:.85rem 1rem;border-radius:14px;border:1px solid var(--line);background:rgba(17,13,56,.6);color:var(--foam);font:inherit;font-size:1rem}
+.field label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;padding:.8rem .9rem;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:.95rem;border-radius:0}
 .field textarea{min-height:120px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--turquoise);box-shadow:0 0 0 3px rgba(79,227,210,.15)}
-.field input[type=file]{padding:.6rem;font-size:.9rem}
-.field select option{background:var(--deep)}
-.form .actions{grid-column:1/-1;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}
-.form .hint{grid-column:1/-1;font-size:.85rem;color:var(--mist)}
-.form .hint code{font-family:var(--body);color:var(--foam)}
-.preview{grid-column:1/-1;display:none;margin-top:.4rem;padding:1rem 1.1rem;border-radius:14px;background:rgba(17,13,56,.7);border:1px dashed var(--line);white-space:pre-wrap;font-size:.92rem;color:var(--mist)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
+.field input[type=file]{padding:.6rem;font-size:.85rem}
+.form .actions{grid-column:1/-1;display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+.form .hint{grid-column:1/-1;font-size:.8rem;color:var(--muted)}
+.preview{grid-column:1/-1;display:none;padding:1rem;border:1px dashed var(--line);white-space:pre-wrap;font-size:.88rem;color:#333}
 .preview.show{display:block}
-.contact-list{display:grid;gap:.9rem;margin-top:2rem}
-.contact-list a{display:flex;gap:1rem;align-items:center;text-decoration:none;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:18px 36px 18px 36px;background:rgba(17,13,56,.4);transition:border-color .2s,transform .2s}
-.contact-list a:hover{border-color:var(--turquoise);transform:translateX(4px)}
-.contact-list svg{width:22px;height:22px;flex:none;color:var(--turquoise)}
-.contact-list b{display:block;font-family:var(--display);font-size:1.3rem;font-weight:500;line-height:1.1}
-.contact-list span{font-size:.88rem;color:var(--mist)}
-@media (max-width:860px){.quote-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.form{grid-template-columns:1fr}}
 
-/* about */
-.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
-.about-art{position:relative}
-.about-art img{border-radius:var(--blob2);aspect-ratio:3/4;object-fit:cover;width:100%}
-.about-art .stamp{position:absolute;top:-24px;right:-24px;width:128px;height:128px;animation:spin 20s linear infinite}
-@media (prefers-reduced-motion:reduce){.about-art .stamp{animation:none}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.about h2{font-size:clamp(2.4rem,5vw,4rem);margin:.3rem 0 1.4rem}
-.about p{color:var(--mist);font-weight:300;max-width:58ch}
-.about p+p{margin-top:1rem}
-.about blockquote{margin:1.6rem 0;padding-left:1.2rem;border-left:2px solid var(--magenta);font-family:var(--display);font-style:italic;font-size:1.7rem;line-height:1.25;color:var(--foam);font-weight:400}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
-.chips a{text-decoration:none;font-family:var(--hand);font-size:1.15rem;padding:.35rem .95rem;border-radius:999px;border:1px solid var(--line);color:var(--mist);transition:all .2s}
-.chips a:hover{border-color:var(--magenta);color:var(--foam)}
-@media (max-width:860px){.about-grid{grid-template-columns:1fr}.about-art{max-width:420px}}
-
 /* footer */
-footer{border-top:1px solid var(--line);padding:48px 0 40px;background:rgba(17,13,56,.7)}
-.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:flex-end}
-.foot .big{font-family:var(--display);font-weight:300;font-style:italic;font-size:clamp(2.4rem,6vw,4.4rem);line-height:.95}
-.foot .big span{color:var(--turquoise)}
-.foot small{display:block;color:var(--mist);font-size:.85rem;margin-top:.8rem}
-.foot nav{display:flex;gap:1.2rem;flex-wrap:wrap}
-.foot nav a{font-size:.9rem;color:var(--mist);text-decoration:none}
-.foot nav a:hover{color:var(--foam)}
+footer{border-top:1px solid var(--line);padding:32px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.foot nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
 
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(17,13,56,.95);display:none;align-items:center;justify-content:center;padding:24px}
-.lb.open{display:flex}
-.lb img{max-width:min(96vw,1400px);max-height:82vh;object-fit:contain;border-radius:14px;box-shadow:0 40px 120px rgba(0,0,0,.7)}
-.lb figcaption{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:var(--hand);font-size:1.5rem;color:var(--foam);padding:0 60px}
-.lb button{position:absolute;background:rgba(27,22,80,.85);border:1px solid var(--line);color:var(--foam);width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
-.lb .x{top:22px;right:22px}.lb .prev{left:16px;top:50%;transform:translateY(-50%)}.lb .next{right:16px;top:50%;transform:translateY(-50%)}
-.lb svg{width:20px;height:20px}
+/* lightbox with the story of the piece */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,.97);display:none;overflow:auto}
+.lb.open{display:block}
+.lb-in{min-height:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(20px,4vw,56px);padding:clamp(56px,8vh,80px) var(--gutter) 48px;max-width:1400px;margin:0 auto;align-items:center}
+.lb-in img{width:100%;max-height:82vh;object-fit:contain;background:var(--paper2)}
+.lb-text h3{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:300;margin:.5rem 0 1rem}
+.lb-text p{color:#333;font-weight:300;font-size:.95rem;max-width:46ch}
+.lb-text p+p{margin-top:.8rem}
+.lb-text .count{margin-top:1.6rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lb button{position:fixed;background:#fff;border:1px solid var(--line);width:44px;height:44px;cursor:pointer;display:grid;place-items:center;z-index:101}
+.lb button:hover{border-color:var(--ink)}
+.lb .x{top:16px;right:16px}.lb .prev{left:12px;top:50%;transform:translateY(-50%)}.lb .next{right:12px;top:50%;transform:translateY(-50%)}
+.lb svg{width:18px;height:18px}
+@media (max-width:860px){.lb-in{grid-template-columns:1fr;align-items:start;padding-top:72px}.lb-in img{max-height:60vh}}
 
 /* reveal */
-.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .reveal:not(.in){opacity:0;transform:translateY(22px)}
+.reveal{transition:opacity .6s ease,transform .6s ease}
+.js .reveal:not(.in){opacity:0;transform:translateY(14px)}
 @media (prefers-reduced-motion:reduce){.js .reveal:not(.in){opacity:1;transform:none}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--gold);color:var(--deeper);padding:.6rem 1.2rem;border-radius:999px;font-family:var(--hand);font-weight:600;font-size:1.2rem;opacity:0;pointer-events:none;transition:all .3s;z-index:120}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:.6rem 1rem;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:0;pointer-events:none;transition:all .3s;z-index:120}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top">Gaïa <span>Pirateza</span></a>
-  <ul>
-    <li><a href="#murals">Murals</a></li>
-    <li><a href="#canvases">Canvases</a></li>
-    <li><a href="#commissions">Commissions</a></li>
-    <li><a href="#motion">In motion</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#about">About</a></li>
-  </ul>
-  <a class="btn primary" href="#quote">Say hello</a>
+  <div class="wrap">
+    <a class="brand" href="#top">Gaïa Pirateza</a>
+    <ul>
+      <li><a href="#personal">Personal</a></li>
+      <li><a href="#commissions">Commissions</a></li>
+      <li><a href="#canvases">Canvases</a></li>
+      <li><a href="#motion">Video</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </header>
 
 <main id="top">
 
-<section class="hero" aria-label="Selected murals">
-  <div class="slides" id="slides" aria-hidden="true">
-    <img class="on" src="images/frigatebirds.jpg" alt="" data-t="The Frigatebirds" data-w="Holbox, Mexico">
-    <img src="images/aquatic-danse.jpg" alt="" data-t="Aquatic Danse" data-w="Utila, Honduras" loading="lazy">
-    <img src="images/impossible-encounter.jpg" alt="" data-t="Impossible Encounter" data-w="La Gomera, Canary Islands" loading="lazy">
-    <img src="images/the-scream.jpg" alt="" data-t="The scream" data-w="Acrylic on canvas" loading="lazy">
-    <img src="images/ode-utila.jpg" alt="" data-t="Ode to Utila" data-w="Utila, Honduras" loading="lazy">
-    <img src="images/ophelia-a.jpg" alt="" data-t="Ophelia" data-w="Las Vegas Santa Bárbara, Honduras" loading="lazy">
-    <img src="images/deja.jpg" alt="" data-t="Deja que el mar te guíe" data-w="Utila, Honduras" loading="lazy">
-    <img src="images/turquoise-nonchalance.jpg" alt="" data-t="Turquoise nonchalance" data-w="Acrylic on canvas" loading="lazy">
-  </div>
+<section class="hero" aria-label="Selected work">
   <div class="wrap">
-    <div class="kick hand">muralista &amp; pirata ~ Utila, Honduras</div>
-    <h1>Deities of the sea, painted on <em>walls that face it.</em></h1>
-    <p class="lede">Gaïa paints large-scale murals and canvases: women with hair of pothos and hibiscus, guided by rays, fish and frigatebirds. Realistic, saturated, and born from the island she lives on.</p>
-    <div class="cta">
-      <a class="btn primary" href="#quote">Write to Gaïa
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn" href="#murals">See the walls</a>
+    <div class="hero-head">
+      <div>
+        <div class="label">Muralist &amp; painter · Utila, Honduras</div>
+        <h1>Gaïa Pirateza</h1>
+      </div>
+      <p class="tag">Large-scale murals and canvases. Portraits, sea life and the plants of wherever the wall stands. Painted in Honduras, Mexico, France, Spain, Portugal and Italy.</p>
     </div>
-    <div class="slide-cap">
-      <span class="hand" id="slideT">The Frigatebirds</span>
-      <small id="slideW">Holbox, Mexico</small>
+    <div class="slides" id="slides" aria-hidden="true">
+      <img class="on" src="images/frigatebirds.jpg" alt="" data-t="The Frigatebirds" data-w="Holbox, Mexico">
+      <img src="images/ophelia-a.jpg" alt="" data-t="Ophelia" data-w="Las Vegas Santa Bárbara, Honduras" loading="lazy">
+      <img src="images/impossible-encounter.jpg" alt="" data-t="Impossible Encounter" data-w="La Gomera, Canary Islands" loading="lazy">
+      <img src="images/coral-view-a.jpg" alt="" data-t="Coral View dive shop" data-w="Commission · Utila, Honduras" loading="lazy">
+      <img src="images/dora.jpg" alt="" data-t="Dora María Téllez" data-w="Spot 13, Paris" loading="lazy">
+      <img src="images/the-scream.jpg" alt="" data-t="The scream" data-w="Acrylic on canvas" loading="lazy">
+    </div>
+    <div class="slide-bar">
+      <div><b id="slideT">The Frigatebirds</b> <span id="slideW">· Holbox, Mexico</span></div>
       <div class="dots" id="dots" role="tablist" aria-label="Choose a painting"></div>
     </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Utila</span><span>Holbox</span><span>Paris</span><span>La Gomera</span><span>Madeira</span><span>Casalvecchio</span><span>Las Vegas Santa Bárbara</span><span>open for commissions</span>
-    <span>Utila</span><span>Holbox</span><span>Paris</span><span>La Gomera</span><span>Madeira</span><span>Casalvecchio</span><span>Las Vegas Santa Bárbara</span><span>open for commissions</span>
-  </div>
-</div>
-
-<section id="murals">
+<section id="personal">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <span class="hand">personal murals</span>
-        <h2>Every wall has <em class="i">a story.</em></h2>
+        <div class="label">01 — Personal work</div>
+        <h2>Murals</h2>
       </div>
-      <p>Her deities wear plants for hair and travel with a sea creature, a spiritual guide in this life and the next. Each wall is tied to the place it stands in.</p>
-    </div>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main tall" data-lb="images/ode-utila.jpg" data-cap="Ode to Utila ~ Utila, Honduras"><img src="images/ode-utila.jpg" alt="Ode to Utila mural: a Mami Wata-inspired deity with pothos hair holding a glowing bottle, turquoise sea behind" loading="lazy"></figure>
-        <figure class="side" data-lb="images/ode-utila-detail.jpg" data-cap="Painting Ode to Utila"><img src="images/ode-utila-detail.jpg" alt="Gaïa on a ladder painting the face of the Ode to Utila mural" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">Utila, Honduras</div>
-        <h3>Ode to Utila</h3>
-        <p>The energy of a small tropical paradise nestled between coral reefs, lush vegetation and mangroves. A photographic portrait of an island resident, recolored into one of Gaïa's characters inspired by Mami Wata, the sea deity.</p>
-        <p>Her hair is pothos, found on every street corner. From the bottle she holds comes the essence of the island: pirate-haven magic, the party, and its marine life, eagle rays, seahorses, disco fish and parrotfish.</p>
-      </div>
-    </article>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main" data-lb="images/frigatebirds.jpg" data-cap="The Frigatebirds ~ Holbox, Mexico"><img src="images/frigatebirds.jpg" alt="The Frigatebirds mural on a street wall in Holbox" loading="lazy"></figure>
-        <figure class="side" data-lb="images/frigatebirds-detail.jpg" data-cap="The Frigatebirds, detail"><img src="images/frigatebirds-detail.jpg" alt="Detail of the face in The Frigatebirds mural" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">Holbox, Mexico</div>
-        <h3>The Frigatebirds</h3>
-        <p>Holbox, the island of a thousand birds endlessly swirling in a vast tropical sky. Frigatebirds have plumage that is not water-repellent, so they steal from those who can dive. Pirates of the air, adapting to survive, like the rest of us.</p>
-        <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Their calm, swirling flight makes her feel at home wherever their silhouettes trace patterns against the sky.</div>
-      </div>
-    </article>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main" data-lb="images/ophelia-a.jpg" data-cap="Ophelia ~ Las Vegas Santa Bárbara, Honduras"><img src="images/ophelia-a.jpg" alt="Ophelia mural: a woman floating underwater among fish and a lotus, painted across a long roadside wall" loading="lazy"></figure>
-        <figure class="side" data-lb="images/ophelia-b.jpg" data-cap="Ophelia, right side"><img src="images/ophelia-b.jpg" alt="Right side of the Ophelia mural with a pink lotus and fish" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">Las Vegas Santa Bárbara, Honduras</div>
-        <h3>Ophelia</h3>
-        <p>Painted for the first Festival Internacional de Muralismo 1627. A long, low wall became a river: Ophelia drifts face up under the surface, one hand open, among cichlids and lotus flowers.</p>
-      </div>
-    </article>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main tall" data-lb="images/aquatic-danse.jpg" data-cap="Aquatic Danse ~ Utila, Honduras"><img src="images/aquatic-danse.jpg" alt="Aquatic Danse mural: a profile with red petal hair and golden fish on a turquoise shopfront wall" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">Utila, Honduras</div>
-        <h3>Aquatic Danse</h3>
-        <p>Underwater, in the silent blue, watching the fish dance makes you forget that on the surface the world has collapsed and you will have to come up for air. With the mind calmed by that dance, you reach the surface with more serenity.</p>
-        <p>This mural is the feeling of freediving.</p>
-      </div>
-    </article>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main" data-lb="images/impossible-encounter.jpg" data-cap="Impossible Encounter ~ La Gomera, Canary Islands"><img src="images/impossible-encounter.jpg" alt="Impossible Encounter mural: a violet face with purple flower hair beside a large turquoise fish, Gaïa standing in front with an extension pole" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">La Gomera, Canary Islands, Spain</div>
-        <h3>Impossible Encounter</h3>
-        <p>When we pass each other, only a quick exchange of glances and a dreamy smile is possible. The other becomes the object of our fantasies, perfectly molded to our imagination. The ideal is shared, but the encounter remains impossible.</p>
-        <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l6-6m0 0l8-8 2 2-8 8m-2-2 2 2"/></svg>The entire upper section was painted on an extension pole, with roller and brushes taped to it.</div>
-      </div>
-    </article>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main tall" data-lb="images/deja.jpg" data-cap="Deja que el mar te guíe ~ Utila, Honduras"><img src="images/deja.jpg" alt="Deja que el mar te guíe mural: a violet figure curled up with leaf hair, a yellow fish beside her, blue waves framing the wall" loading="lazy"></figure>
-        <figure class="side" data-lb="images/deja-process.jpg" data-cap="Painting Deja que el mar te guíe"><img src="images/deja-process.jpg" alt="Gaïa on a ladder painting the leaves of the mural" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">Utila, Honduras</div>
-        <h3>Deja que el mar te guíe</h3>
-        <p>Inspired by the Xoloitzcuintli, the dogs that guide souls to the afterlife. Because the sea is so dear to her, it seemed natural that this guide through the trials of life would be a marine species. Especially in Utila, the Caribbean diving island.</p>
-      </div>
-    </article>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main" data-lb="images/dora.jpg" data-cap="Portrait of Dora María Téllez ~ Spot 13, Paris"><img src="images/dora.jpg" alt="Turquoise and violet portrait of Dora María Téllez painted under a bridge at Spot 13 in Paris, Gaïa sitting on a ladder in front" loading="lazy"></figure>
-        <figure class="side" data-lb="images/dora-sketch.jpg" data-cap="The sketch on the wall, Spot 13"><img src="images/dora-sketch.jpg" alt="Line sketch of the Dora María Téllez portrait on a white wall" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">Spot 13, Paris, France</div>
-        <h3>Dora María Téllez</h3>
-        <p>A historian, politician and former Nicaraguan guerrilla commander, discovered through the documentary <em>Latin America Under Influence</em>. Her strength in defending an ideal of freedom is more than inspiring in the current political climate.</p>
-        <p>Painting her portrait was Gaïa's way of resisting.</p>
-      </div>
-    </article>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main tall" data-lb="images/me-time.jpg" data-cap="Me Time ~ Utila, Honduras"><img src="images/me-time.jpg" alt="Me Time mural: a violet face with pink leaf hair on a turquoise wooden wall" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">Utila, Honduras</div>
-        <h3>Me Time</h3>
-        <p>The desire to comfort oneself during low moments, personified by one of her purple characters. The background is a simplified wave; the plants are pothos and hibiscus, the ones you meet everywhere on the island.</p>
-      </div>
-    </article>
-
-    <article class="story reveal">
-      <div class="story-art">
-        <figure class="main" data-lb="images/flamingos.jpg" data-cap="The Flamingos ~ Holbox, Mexico"><img src="images/flamingos.jpg" alt="Mini mural on a low beach wall in Holbox: a pair of eyes and pink flamingos over turquoise water" loading="lazy"></figure>
-        <figure class="side" data-lb="images/flamingos-detail.jpg" data-cap="The Flamingos, detail"><img src="images/flamingos-detail.jpg" alt="Detail of the flamingo mural" loading="lazy"></figure>
-      </div>
-      <div class="story-text">
-        <div class="where">Holbox, Mexico</div>
-        <h3>The Flamingos</h3>
-        <p>Holbox is a key stopover on the migratory route of pink flamingos. They inspired this mini-mural on the sand, where the painted water meets the real one.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="canvases" class="reef">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="hand mg">portraits in her style</span>
-        <h2>Canvases.</h2>
-      </div>
-      <div>
-        <p>Acrylic on canvas and cardboard. The gaze carries the emotion; the hair carries the place. Some pieces are available, ask about one.</p>
-        <div class="controls" style="margin-top:1rem">
-          <button type="button" id="reefPrev" aria-label="Previous canvas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button type="button" id="reefNext" aria-label="Next canvas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="scroller" id="reef" tabindex="0" aria-label="Canvas gallery, use arrow keys">
-    <div class="canvas" data-lb="images/abyssal-gaze.jpg" data-cap="Abyssal gaze ~ acrylic on cardboard"><figure><div class="frame"><img src="images/abyssal-gaze.jpg" alt="Abyssal gaze: a violet face with golden eyes and golden leaf hair on turquoise" loading="lazy"></div><figcaption><b>Abyssal gaze</b><span>Acrylic on cardboard</span></figcaption></figure></div>
-    <div class="canvas" data-lb="images/gaze.jpg" data-cap="Gaze ~ acrylic on canvas"><figure><div class="frame"><img src="images/gaze.jpg" alt="Gaze: a blue face with golden eyes under seaweed hair, water caustics behind" loading="lazy"></div><figcaption><b>Gaze</b><span>Acrylic on canvas</span></figcaption></figure></div>
-    <div class="canvas" data-lb="images/red-gaze.jpg" data-cap="Red gaze ~ acrylic on canvas"><figure><div class="frame"><img src="images/red-gaze.jpg" alt="Red gaze: a profile with red petal hair and small golden fish swimming around" loading="lazy"></div><figcaption><b>Red gaze</b><span>Acrylic on canvas</span></figcaption></figure></div>
-    <div class="canvas" data-lb="images/the-scream.jpg" data-cap="The scream ~ acrylic on canvas"><figure><div class="frame"><img src="images/the-scream.jpg" alt="The scream: a blue face emerging from magenta petals at the water surface, a school of fish below" loading="lazy"></div><figcaption><b>The scream</b><span>Acrylic on canvas</span></figcaption></figure></div>
-    <div class="canvas" data-lb="images/turquoise-nonchalance.jpg" data-cap="Turquoise nonchalance ~ acrylic on canvas"><figure><div class="frame"><img src="images/turquoise-nonchalance.jpg" alt="Turquoise nonchalance: a violet profile with a flaming orange and purple flower for hair" loading="lazy"></div><figcaption><b>Turquoise nonchalance</b><span>Acrylic on canvas</span></figcaption></figure></div>
-  </div>
-</section>
-
-<section id="commissions">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="hand">commissioned work</span>
-        <h2>Dive shops, restaurants, homes, <em class="i">a boat.</em></h2>
-      </div>
-      <p>Clients bring a wall and a wish. Gaïa brings the reef. From Utila's waterfront to Madeira and a town hall in Italy.</p>
+      <p>Walls Gaïa chose and painted on her own terms, each tied to the place it stands in. Click a piece to read its story.</p>
     </div>
     <div class="grid reveal">
-      <div class="card c8" data-lb="images/coral-view-a.jpg" data-cap="Coral wall for Coral View dive shop ~ Utila"><img src="images/coral-view-a.jpg" alt="Coral reef mural wrapping the blue facade of Coral View dive shop in Utila" loading="lazy"><div class="cap"><b>Coral View dive shop</b><span>Coral wall across the whole facade · Utila, Honduras</span></div></div>
-      <div class="card c4" data-lb="images/captain.jpg" data-cap="Commissioned by The Captain restaurant ~ Utila"><img src="images/captain.jpg" alt="Portrait of a smiling sea captain in uniform painted on a pink wall" loading="lazy"><div class="cap"><b>The Captain restaurant</b><span>Portrait, ship's wheel and sextant · Utila</span></div></div>
-      <div class="card c4" data-lb="images/shutters.jpg" data-cap="Painted wooden shutters, private commission"><img src="images/shutters.jpg" alt="Gaïa between two painted wooden shutters showing a violet sea deity and an eagle ray" loading="lazy"><div class="cap"><b>Wooden shutters</b><span>Private project, six panels</span></div></div>
-      <div class="card c4" data-lb="images/shutters-turtle.jpg" data-cap="Sea turtle shutter, private commission"><img src="images/shutters-turtle.jpg" alt="Painted shutter with a sea turtle swimming over purple barrel sponges" loading="lazy"><div class="cap"><b>Sea turtle</b><span>Shutter panel</span></div></div>
-      <div class="card c4" data-lb="images/shutters-school.jpg" data-cap="Reef fish shutter, private commission"><img src="images/shutters-school.jpg" alt="Painted shutter with a school of pink and violet reef fish" loading="lazy"><div class="cap"><b>Reef fish</b><span>Shutter panel</span></div></div>
-      <div class="card c6" data-lb="images/whale-shark.jpg" data-cap="Whale shark at sunset ~ Coral View conference room, Utila"><img src="images/whale-shark.jpg" alt="Whale shark mural under an orange sunset with golden fish" loading="lazy"><div class="cap"><b>Coral View conference room</b><span>Whale shark, dolphins under the moon, a sky ceiling · Utila</span></div></div>
-      <div class="card c6" data-lb="images/dolphins.jpg" data-cap="Spinner dolphins, private commission"><img src="images/dolphins.jpg" alt="A pod of dolphins swimming under sunlit water, painted on a living room wall" loading="lazy"><div class="cap"><b>Living room</b><span>Spinner dolphins, private project</span></div></div>
-      <div class="card c4" data-lb="images/madeira-dance.jpg" data-cap="Traditional dance of Madeira for Airbnbs ~ Madeira, Portugal"><img src="images/madeira-dance.jpg" alt="Mural of two dancers in traditional Madeiran dress among banana leaves, scaffolding in front" loading="lazy"><div class="cap"><b>Madeira Airbnbs</b><span>Traditional dance and island landscape · Portugal</span></div></div>
-      <div class="card c4" data-lb="images/island-on-the-fly.jpg" data-cap="Tarpon, bonefish and permit for Island on The Fly ~ Utila"><img src="images/island-on-the-fly.jpg" alt="Tarpon, bonefish and permit painted on the inside of a fishing boat" loading="lazy"><div class="cap"><b>Island on The Fly</b><span>Tarpon, bonefish and permit on a fishing boat · Utila</span></div></div>
-      <div class="card c4" data-lb="images/eagle-ray.jpg" data-cap="Eagle ray for Utila Dive Center"><img src="images/eagle-ray.jpg" alt="Spotted eagle ray painted on a blue wall" loading="lazy"><div class="cap"><b>Utila Dive Center</b><span>Eagle ray and bottlenose dolphins up the stairwell</span></div></div>
-      <div class="card c3" data-lb="images/living-room.jpg" data-cap="Living room and child's room, private project"><img src="images/living-room.jpg" alt="Ocean mural with fish and sea fans painted along a living room wall" loading="lazy"><div class="cap"><b>Living room</b><span>Private project</span></div></div>
-      <div class="card c3" data-lb="images/moon-dolphins.jpg" data-cap="Dolphins under the moon ~ Coral View conference room"><img src="images/moon-dolphins.jpg" alt="Two dolphins swimming under a full moon and clouds" loading="lazy"><div class="cap"><b>Dolphins under the moon</b><span>Coral View, Utila</span></div></div>
-      <div class="card c3" data-lb="images/casalvecchio-a.jpg" data-cap="Casalvecchio, Italy ~ two murals for the town hall, as assistant muralist"><img src="images/casalvecchio-a.jpg" alt="Large mural of a boy in a white cap holding poppies, covering a building facade in Casalvecchio" loading="lazy"><div class="cap"><b>Casalvecchio town hall</b><span>Assistant muralist, two facades · Italy</span></div></div>
-      <div class="card c3" data-lb="images/madeira-poster.jpg" data-cap="Madeira landscape for Airbnbs"><img src="images/madeira-poster.jpg" alt="Painted panel of an elderly Madeiran farmer carrying a basket, with the word Madeira below" loading="lazy"><div class="cap"><b>Madeira</b><span>Airbnb panel · Portugal</span></div></div>
+      <a class="work" data-cap="Ode to Utila" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/ode-utila.jpg" alt="Ode to Utila mural: a deity with pothos hair holding a glowing bottle, turquoise sea behind" loading="lazy"></div><div class="cap"><b>Ode to Utila</b><span>Utila, Honduras</span></div>
+        <div class="story"><p>The energy of a small tropical paradise nestled between coral reefs, lush vegetation and mangroves. A photographic portrait of an island resident, recolored into one of Gaïa's characters inspired by Mami Wata, the sea deity.</p><p>Her hair is pothos, found on every street corner. From the bottle she holds comes the essence of the island: pirate-haven magic, the party, and its marine life: eagle rays, seahorses, disco fish and parrotfish.</p></div></a>
+      <a class="work" data-cap="The Frigatebirds" data-where="Holbox, Mexico" tabindex="0"><div class="ph"><img src="images/frigatebirds-detail.jpg" alt="Detail of The Frigatebirds mural, a face with magenta flower hair" loading="lazy"></div><div class="cap"><b>The Frigatebirds</b><span>Holbox, Mexico</span></div>
+        <div class="story"><p>Holbox, the island of a thousand birds endlessly swirling in a vast tropical sky. Frigatebirds have plumage that is not water-repellent, so they steal from those who can dive. Pirates of the air, adapting to survive, like the rest of us.</p><p>Their calm, swirling flight makes her feel at home wherever their silhouettes trace patterns against the sky.</p></div></a>
+      <a class="work" data-cap="Aquatic Danse" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/aquatic-danse.jpg" alt="Aquatic Danse mural: a profile with red petal hair and golden fish on a turquoise wall" loading="lazy"></div><div class="cap"><b>Aquatic Danse</b><span>Utila, Honduras</span></div>
+        <div class="story"><p>Underwater, in the silent blue, watching the fish dance makes you forget that on the surface the world has collapsed and you will have to come up for air. With the mind calmed by that dance, you reach the surface with more serenity.</p><p>This mural is the feeling of freediving.</p></div></a>
+      <a class="work" data-cap="Ophelia" data-where="Las Vegas Santa Bárbara, Honduras" tabindex="0"><div class="ph"><img src="images/ophelia-b.jpg" alt="Ophelia mural: a woman floating underwater among fish and a pink lotus" loading="lazy"></div><div class="cap"><b>Ophelia</b><span>Santa Bárbara, Honduras</span></div>
+        <div class="story"><p>Painted for the first Festival Internacional de Muralismo 1627. A long, low roadside wall became a river: Ophelia drifts face up under the surface, one hand open, among cichlids and lotus flowers.</p></div></a>
+      <a class="work" data-cap="Impossible Encounter" data-where="La Gomera, Canary Islands, Spain" tabindex="0"><div class="ph"><img src="images/impossible-encounter.jpg" alt="Impossible Encounter mural: a violet face with purple flower hair beside a large turquoise fish" loading="lazy"></div><div class="cap"><b>Impossible Encounter</b><span>La Gomera, Spain</span></div>
+        <div class="story"><p>When we pass each other, only a quick exchange of glances and a dreamy smile is possible. The other becomes the object of our fantasies, perfectly molded to our imagination. The ideal is shared, but the encounter remains impossible.</p><p>The entire upper section was painted on an extension pole, with roller and brushes taped to it.</p></div></a>
+      <a class="work" data-cap="Deja que el mar te guíe" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/deja.jpg" alt="Deja que el mar te guíe mural: a violet figure with leaf hair, a yellow fish beside her, framed by blue waves" loading="lazy"></div><div class="cap"><b>Deja que el mar te guíe</b><span>Utila, Honduras</span></div>
+        <div class="story"><p>Inspired by the Xoloitzcuintli, the dogs that guide souls to the afterlife. Because the sea is so dear to her, it seemed natural that this guide through the trials of life would be a marine species. Especially in Utila, the Caribbean diving island.</p></div></a>
+      <a class="work" data-cap="Dora María Téllez" data-where="Spot 13, Paris, France" tabindex="0"><div class="ph"><img src="images/dora.jpg" alt="Turquoise and violet portrait of Dora María Téllez painted under a bridge in Paris" loading="lazy"></div><div class="cap"><b>Dora María Téllez</b><span>Spot 13, Paris</span></div>
+        <div class="story"><p>A historian, politician and former Nicaraguan guerrilla commander, discovered through the documentary <em>Latin America Under Influence</em>. Her strength in defending an ideal of freedom is more than inspiring in the current political climate.</p><p>Painting her portrait was Gaïa's way of resisting.</p></div></a>
+      <a class="work" data-cap="Me Time" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/me-time.jpg" alt="Me Time mural: a violet face with pink leaf hair on a turquoise wooden wall" loading="lazy"></div><div class="cap"><b>Me Time</b><span>Utila, Honduras</span></div>
+        <div class="story"><p>The desire to comfort oneself during low moments, personified by one of her purple characters. The background is a simplified wave; the plants are pothos and hibiscus, the ones you meet everywhere on the island.</p></div></a>
+      <a class="work" data-cap="The Flamingos" data-where="Holbox, Mexico" tabindex="0"><div class="ph"><img src="images/flamingos-detail.jpg" alt="Mini mural on a beach wall: a pair of eyes and pink flamingos over turquoise water" loading="lazy"></div><div class="cap"><b>The Flamingos</b><span>Holbox, Mexico</span></div>
+        <div class="story"><p>Holbox is a key stopover on the migratory route of pink flamingos. They inspired this mini-mural on the sand, where the painted water meets the real one.</p></div></a>
     </div>
   </div>
 </section>
 
-<section id="motion" class="motion">
+<section id="commissions" class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <span class="hand vi">in motion</span>
-        <h2>Watch a wall <em class="i">come alive.</em></h2>
+        <div class="label">02 — Commissioned work</div>
+        <h2>Commissions</h2>
       </div>
-      <p>Clips from the sand, the scaffold and the street. Tap a video for sound; more reels on her Instagram.</p>
+      <p>Walls painted for clients: dive shops, restaurants, homes, holiday rentals, a boat and a town hall. The brief is theirs; the reef is hers.</p>
+    </div>
+    <div class="grid reveal">
+      <a class="work" data-cap="Coral View dive shop" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/coral-view-a.jpg" alt="Coral reef mural wrapping the blue facade of Coral View dive shop" loading="lazy"></div><div class="cap"><b>Coral View dive shop</b><span>Utila, Honduras</span></div>
+        <div class="story"><p>A coral wall across the whole facade of the dive shop, so the reef the divers go to see starts at the front door.</p></div></a>
+      <a class="work" data-cap="Coral View conference room" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/whale-shark.jpg" alt="Whale shark mural under an orange sunset with golden fish" loading="lazy"></div><div class="cap"><b>Coral View conference room</b><span>Utila, Honduras</span></div>
+        <div class="story"><p>A whale shark at sunset, dolphins under the moon and a sky painted across the ceiling, for the dive shop's conference room.</p></div></a>
+      <a class="work" data-cap="Dolphins under the moon" data-where="Coral View, Utila" tabindex="0"><div class="ph"><img src="images/moon-dolphins.jpg" alt="Two dolphins swimming under a full moon and clouds" loading="lazy"></div><div class="cap"><b>Dolphins under the moon</b><span>Coral View, Utila</span></div>
+        <div class="story"><p>Second wall of the Coral View conference room.</p></div></a>
+      <a class="work" data-cap="The Captain restaurant" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/captain.jpg" alt="Portrait of a smiling sea captain in uniform painted on a pink wall" loading="lazy"></div><div class="cap"><b>The Captain restaurant</b><span>Utila, Honduras</span></div>
+        <div class="story"><p>A portrait of the captain, a ship's wheel at sea and a sextant, painted as framed scenes along the restaurant's outside wall.</p></div></a>
+      <a class="work" data-cap="Wooden shutters" data-where="Private commission" tabindex="0"><div class="ph"><img src="images/shutters.jpg" alt="Gaïa between two painted wooden shutters showing a violet sea deity and an eagle ray" loading="lazy"></div><div class="cap"><b>Wooden shutters</b><span>Private, Utila</span></div>
+        <div class="story"><p>Six shutter panels for a private house: a sea deity, an eagle ray, a turtle and schools of reef fish, so the house reads as one reef when the shutters are closed.</p></div></a>
+      <a class="work" data-cap="Sea turtle shutter" data-where="Private commission" tabindex="0"><div class="ph"><img src="images/shutters-turtle.jpg" alt="Painted shutter with a sea turtle swimming over purple barrel sponges" loading="lazy"></div><div class="cap"><b>Sea turtle</b><span>Shutter panel</span></div>
+        <div class="story"><p>One of the six shutter panels.</p></div></a>
+      <a class="work" data-cap="Reef fish shutter" data-where="Private commission" tabindex="0"><div class="ph"><img src="images/shutters-school.jpg" alt="Painted shutter with a school of pink and violet reef fish" loading="lazy"></div><div class="cap"><b>Reef fish</b><span>Shutter panel</span></div>
+        <div class="story"><p>One of the six shutter panels.</p></div></a>
+      <a class="work" data-cap="Spinner dolphins" data-where="Private home" tabindex="0"><div class="ph"><img src="images/dolphins.jpg" alt="A pod of dolphins swimming under sunlit water, painted on a living room wall" loading="lazy"></div><div class="cap"><b>Spinner dolphins</b><span>Private home</span></div>
+        <div class="story"><p>A pod of dolphins under sunlit water for a living room wall.</p></div></a>
+      <a class="work" data-cap="Living room and child's room" data-where="Private home" tabindex="0"><div class="ph"><img src="images/living-room.jpg" alt="Ocean mural with fish and sea fans painted along a living room wall" loading="lazy"></div><div class="cap"><b>Living room &amp; child's room</b><span>Private home</span></div>
+        <div class="story"><p>An ocean scene with fish and sea fans running along the living room, and a second wall in the child's room.</p></div></a>
+      <a class="work" data-cap="Madeira Airbnbs" data-where="Madeira, Portugal" tabindex="0"><div class="ph"><img src="images/madeira-dance.jpg" alt="Mural of two dancers in traditional Madeiran dress among banana leaves" loading="lazy"></div><div class="cap"><b>Madeira Airbnbs</b><span>Madeira, Portugal</span></div>
+        <div class="story"><p>Traditional dance and the island landscape of Madeira, painted for a set of holiday rentals.</p></div></a>
+      <a class="work" data-cap="Madeira panel" data-where="Madeira, Portugal" tabindex="0"><div class="ph"><img src="images/madeira-poster.jpg" alt="Painted panel of an elderly Madeiran farmer carrying a basket, with the word Madeira below" loading="lazy"></div><div class="cap"><b>Madeira</b><span>Panel, Portugal</span></div>
+        <div class="story"><p>A painted panel for the same rentals: a farmer with his basket against the island's green slopes and sea.</p></div></a>
+      <a class="work" data-cap="Island on The Fly" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/island-on-the-fly.jpg" alt="Tarpon, bonefish and permit painted on the inside of a fishing boat" loading="lazy"></div><div class="cap"><b>Island on The Fly</b><span>Fishing boat, Utila</span></div>
+        <div class="story"><p>Tarpon, bonefish and permit painted inside a flats boat for a fly-fishing business.</p></div></a>
+      <a class="work" data-cap="Utila Dive Center" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/eagle-ray.jpg" alt="Spotted eagle ray painted on a blue wall" loading="lazy"></div><div class="cap"><b>Utila Dive Center</b><span>Utila, Honduras</span></div>
+        <div class="story"><p>An eagle ray and bottlenose dolphins up the stairwell of the dive center.</p></div></a>
+      <a class="work" data-cap="Casalvecchio town hall" data-where="Casalvecchio, Italy" tabindex="0"><div class="ph"><img src="images/casalvecchio-a.jpg" alt="Large mural of a boy in a white cap holding poppies, covering a building facade in Casalvecchio" loading="lazy"></div><div class="cap"><b>Casalvecchio town hall</b><span>Italy · as assistant</span></div>
+        <div class="story"><p>Two facade murals commissioned by the town hall of Casalvecchio, where Gaïa worked as assistant muralist.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="canvases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="label">03 — Canvases</div>
+        <h2>Portraits in her style</h2>
+      </div>
+      <p>Acrylic on canvas and cardboard. The gaze carries the emotion; the hair carries the place. Some pieces are available, ask about one.</p>
+    </div>
+    <div class="grid five reveal" id="canvasGrid">
+      <a class="work" data-cap="Abyssal gaze" data-where="Acrylic on cardboard" tabindex="0"><div class="ph"><img src="images/abyssal-gaze.jpg" alt="Abyssal gaze: a violet face with golden eyes and golden leaf hair on turquoise" loading="lazy"></div><div class="cap"><b>Abyssal gaze</b><span>Cardboard</span></div><div class="story"><p>Acrylic on cardboard.</p></div></a>
+      <a class="work" data-cap="Gaze" data-where="Acrylic on canvas" tabindex="0"><div class="ph"><img src="images/gaze.jpg" alt="Gaze: a blue face with golden eyes under seaweed hair" loading="lazy"></div><div class="cap"><b>Gaze</b><span>Canvas</span></div><div class="story"><p>Acrylic on canvas.</p></div></a>
+      <a class="work" data-cap="Red gaze" data-where="Acrylic on canvas" tabindex="0"><div class="ph"><img src="images/red-gaze.jpg" alt="Red gaze: a profile with red petal hair and small golden fish" loading="lazy"></div><div class="cap"><b>Red gaze</b><span>Canvas</span></div><div class="story"><p>Acrylic on canvas.</p></div></a>
+      <a class="work" data-cap="The scream" data-where="Acrylic on canvas" tabindex="0"><div class="ph"><img src="images/the-scream.jpg" alt="The scream: a blue face emerging from magenta petals at the water surface, fish below" loading="lazy"></div><div class="cap"><b>The scream</b><span>Canvas</span></div><div class="story"><p>Acrylic on canvas.</p></div></a>
+      <a class="work" data-cap="Turquoise nonchalance" data-where="Acrylic on canvas" tabindex="0"><div class="ph"><img src="images/turquoise-nonchalance.jpg" alt="Turquoise nonchalance: a violet profile with a flaming orange and purple flower for hair" loading="lazy"></div><div class="cap"><b>Turquoise nonchalance</b><span>Canvas</span></div><div class="story"><p>Acrylic on canvas.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="motion" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="label">04 — In motion</div>
+        <h2>At work</h2>
+      </div>
+      <p>Short clips from the sand, the scaffold and the street. Tap a video for sound.</p>
     </div>
     <div class="clips reveal" id="clips">
-      <figure class="clip"><video src="videos/clip-1.mp4" poster="videos/clip-1.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>The Flamingos, on the sand in Holbox</figcaption></figure>
-      <figure class="clip"><video src="videos/clip-2.mp4" poster="videos/clip-2.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>Coral View conference room, from the scaffold</figcaption></figure>
-      <figure class="clip"><video src="videos/clip-3.mp4" poster="videos/clip-3.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>The Captain, the sail and the sextant</figcaption></figure>
-      <figure class="clip square"><video src="videos/clip-4.mp4" poster="videos/clip-4.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>Coral View dive shop, the finished facade</figcaption></figure>
+      <figure class="clip"><video src="videos/clip-1.mp4" poster="videos/clip-1.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>The Flamingos, Holbox</figcaption></figure>
+      <figure class="clip"><video src="videos/clip-2.mp4" poster="videos/clip-2.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>Coral View conference room</figcaption></figure>
+      <figure class="clip"><video src="videos/clip-3.mp4" poster="videos/clip-3.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>The Captain, detail</figcaption></figure>
+      <figure class="clip square"><video src="videos/clip-4.mp4" poster="videos/clip-4.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>Coral View dive shop, finished facade</figcaption></figure>
     </div>
   </div>
 </section>
@@ -514,102 +335,67 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;background:rgba(17,1
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <span class="hand tq">how to get a mural</span>
-        <h2>From a photo of your wall to <em class="i">the last layer.</em></h2>
+        <div class="label">05 — Commissioning a mural</div>
+        <h2>How it works</h2>
       </div>
-      <p>Light is unified by painting layers in a specific order, so the sketch is locked before the first brush touches the wall. That is what keeps a mural looking right.</p>
+      <p>Light is unified by painting layers in a specific order, so the sketch is locked before the first brush touches the wall.</p>
     </div>
     <div class="steps reveal">
-      <div class="step"><h4>Talk</h4><p>We talk about your project and budget. Send references of art you like.</p></div>
-      <div class="step"><h4>Your wall</h4><p>Send a picture of the wall with its dimensions, indoors or out.</p></div>
-      <div class="step"><h4>Digital sketch</h4><p>Gaïa draws a digital sketch and adjusts it until it matches your vision.</p></div>
-      <div class="step lock"><h4>Sketch locked</h4><p>Once you approve it, nothing changes. Last-minute edits break the layered light.</p></div>
-      <div class="step"><h4>Painting</h4><p>Brushes, rollers, extension poles. Then your wall has colours.</p></div>
-    </div>
-    <div class="strip reveal">
-      <figure data-lb="images/process-sketch.jpg" data-cap="First layers, La Gomera"><img src="images/process-sketch.jpg" alt="Gaïa painting the violet underlayer of a large face on a white wall" loading="lazy"></figure>
-      <figure data-lb="images/process-pink.jpg" data-cap="Blocking in the magenta"><img src="images/process-pink.jpg" alt="Gaïa painting a pink mural on a street wall" loading="lazy"></figure>
-      <figure data-lb="images/process-floor.jpg" data-cap="Working on a canvas on the floor"><img src="images/process-floor.jpg" alt="Gaïa sitting on the floor painting a large turquoise and violet canvas" loading="lazy"></figure>
-      <figure data-lb="images/dolphins-process.jpg" data-cap="Dolphins, in progress"><img src="images/dolphins-process.jpg" alt="Gaïa painting dolphins on a taped-off interior wall" loading="lazy"></figure>
-      <figure data-lb="images/ceiling-sky.jpg" data-cap="Sky ceiling, Coral View conference room"><img src="images/ceiling-sky.jpg" alt="Gaïa painting clouds on a ceiling with a roller on an extension pole" loading="lazy"></figure>
-      <figure data-lb="images/paint-pots.jpg" data-cap="The palette"><img src="images/paint-pots.jpg" alt="Pots of turquoise, violet, orange and gold acrylic paint seen from above" loading="lazy"></figure>
+      <div class="step"><h4>Talk</h4><p>Your project, your budget, and references of art you like.</p></div>
+      <div class="step"><h4>Your wall</h4><p>A photo of the wall with its dimensions, indoors or out.</p></div>
+      <div class="step"><h4>Digital sketch</h4><p>Gaïa draws a sketch and adjusts it until it matches your vision.</p></div>
+      <div class="step"><h4>Sketch approved</h4><p>Once approved, nothing changes: last-minute edits break the layered light.</p></div>
+      <div class="step"><h4>Painting</h4><p>Brushes, rollers, extension poles. Then your wall has colour.</p></div>
     </div>
   </div>
 </section>
 
-<section id="quote" class="quote" aria-label="Write to Gaïa">
-  <div class="wrap quote-grid">
+<section id="about" class="alt">
+  <div class="wrap about-grid">
+    <img class="reveal" src="images/gaia-door.jpg" alt="Gaïa standing in front of a violet door she painted">
     <div class="reveal">
-      <span class="hand">write to her</span>
-      <h2>Got a wall in mind? <em class="i">Tell her about it.</em></h2>
+      <div class="label">06 — About</div>
+      <h2>Franco-Argentine, self-taught, a sailor.</h2>
+      <p>Gaïa is a self-taught, Franco-Argentine multidisciplinary artist who paints large-scale murals and canvases. Her style is realistic, colourful and deeply linked to the aquatic world: she has always lived near the ocean, or on it, as a sailor. She works in acrylics with brushes, rollers and extension poles.</p>
+      <blockquote>“It is through the gaze that many emotions are transmitted. Painting is, for me, a language for sharing them.”</blockquote>
+      <p>She paints women most of all, and through a feminine perspective pays homage without sexualising the body or taking away its strength. Her deities wear hair of plants, flowers and algae, a symbiosis with nature we should all work with to protect it. Each one travels with a sea creature, its spiritual guide in this life and the next.</p>
+      <p>The people, colours and shapes of wherever she is inspire murals tied to that place. That is what gives her the legitimacy to paint everywhere she lives.</p>
+      <div class="places"><span>Utila</span><span>Holbox</span><span>Paris</span><span>La Gomera</span><span>Madeira</span><span>Casalvecchio</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="label">07 — Contact</div>
+      <h2>Got a wall in mind?</h2>
       <p class="lede">A mural, a canvas, a portrait, or just a hello. Gaïa answers on WhatsApp or by email, usually with a few questions and a first idea.</p>
-      <div class="contact-list">
-        <a href="https://wa.me/50488034197" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19L4 20z"/><path d="M9.5 9.5c0 3 2 5 5 5l1-1.5-2-1-.8.8c-1-.4-1.6-1-2-2l.8-.8-1-2L9.5 9.5z"/></svg>
-          <div><b>WhatsApp</b><span>+504 8803 4197</span></div></a>
-        <a href="mailto:gaia.pirateza@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          <div><b>Email</b><span>gaia.pirateza@gmail.com</span></div></a>
-        <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          <div><b>Instagram</b><span>@gaia.pirateza · DM for projects</span></div></a>
-      </div>
+      <ul class="contact-list">
+        <li><span>WhatsApp</span><a href="https://wa.me/50488034197" target="_blank" rel="noopener">+504 8803 4197</a></li>
+        <li><span>Email</span><a href="mailto:gaia.pirateza@gmail.com">gaia.pirateza@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">@gaia.pirateza</a></li>
+        <li><span>Based in</span><div>Utila, Islas de la Bahía, Honduras. Travels for projects.</div></li>
+      </ul>
     </div>
     <form class="form reveal" id="quoteForm" novalidate>
-      <div class="field"><label for="qName">your name</label><input id="qName" name="name" type="text" autocomplete="name" placeholder="Ana"></div>
-      <div class="field"><label for="qPlace">where is the wall?</label><input id="qPlace" name="place" type="text" placeholder="Utila, Roatán, Tulum…"></div>
-      <div class="field"><label for="qType">type of project</label>
+      <div class="field"><label for="qName">Your name</label><input id="qName" name="name" type="text" autocomplete="name"></div>
+      <div class="field"><label for="qPlace">Where is the wall?</label><input id="qPlace" name="place" type="text" placeholder="Utila, Roatán, Tulum…"></div>
+      <div class="field"><label for="qType">Type of project</label>
         <select id="qType" name="type">
           <option>Exterior mural</option><option>Interior mural</option><option>Business or shop</option><option>Home</option><option>Canvas or portrait</option><option>Boat, shutters, something else</option>
         </select></div>
-      <div class="field"><label for="qSize">wall size</label><input id="qSize" name="size" type="text" placeholder="4 m × 3 m, or roughly"></div>
-      <div class="field"><label for="qBudget">budget, if you have one in mind</label>
-        <select id="qBudget" name="budget">
-          <option value="">let's talk about it</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $4,000</option><option>$4,000 +</option>
-        </select></div>
-      <div class="field"><label for="qWhen">when</label><input id="qWhen" name="when" type="text" placeholder="This season, next year, flexible"></div>
-      <div class="field full"><label for="qMsg">what you have in mind, and anything you love from her work</label><textarea id="qMsg" name="message" placeholder="A deity for the dive shop entrance, turquoise like Aquatic Danse, with an eagle ray…"></textarea></div>
-      <div class="field full"><label for="qPhoto">photo of the wall (optional, you'll attach it in WhatsApp or email)</label><input id="qPhoto" type="file" accept="image/*"></div>
+      <div class="field"><label for="qSize">Wall size</label><input id="qSize" name="size" type="text" placeholder="4 m × 3 m, or roughly"></div>
+      <div class="field full"><label for="qMsg">What you have in mind</label><textarea id="qMsg" name="message" placeholder="A deity for the dive shop entrance, turquoise like Aquatic Danse, with an eagle ray…"></textarea></div>
+      <div class="field full"><label for="qPhoto">Photo of the wall (optional, you'll attach it in WhatsApp or email)</label><input id="qPhoto" type="file" accept="image/*"></div>
       <div class="actions">
-        <button type="submit" class="btn primary">Send it on WhatsApp
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button type="button" class="btn" id="btnMail">Send by email</button>
-        <button type="button" class="btn" id="btnCopy">Copy message</button>
+        <button type="submit" class="btn">Send on WhatsApp</button>
+        <button type="button" class="btn ghost" id="btnMail">Send by email</button>
+        <button type="button" class="btn ghost" id="btnCopy">Copy message</button>
       </div>
-      <p class="hint">Nothing is sent from this page. Your message opens in WhatsApp or your mail app, prefilled, so you can read it before sending. If neither opens, copy it and send it to <code>+504 8803 4197</code> or <code>gaia.pirateza@gmail.com</code>.</p>
+      <p class="hint">Nothing is sent from this page. Your message opens in WhatsApp or your mail app, prefilled, so you can read it before sending.</p>
       <div class="preview" id="preview"></div>
     </form>
-  </div>
-</section>
-
-<section id="about" class="about">
-  <div class="wrap about-grid">
-    <div class="about-art reveal">
-      <img src="images/gaia-door.jpg" alt="Gaïa standing in front of a violet door she painted, with her Instagram handle written above it">
-      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-        <circle cx="60" cy="60" r="58" fill="#110d38" stroke="#f3c45a" stroke-width="1"/>
-        <text font-family="Caveat,cursive" font-weight="600" font-size="14" letter-spacing="2" fill="#f3c45a"><textPath href="#circ">muralista ~ pirata ~ utila ~ </textPath></text>
-        <text x="60" y="67" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="#4fe3d2">Gaïa</text>
-      </svg>
-    </div>
-    <div class="reveal">
-      <span class="hand mg">about</span>
-      <h2>Franco-Argentine. Self-taught. <em class="i">Sailor.</em></h2>
-      <p>Gaïa is a self-taught, Franco-Argentine multidisciplinary artist who paints large-scale murals and canvases. Her style is realistic, colorful and deeply linked to the aquatic world: she has always lived near the ocean, or on it, as a sailor. She works in acrylics with brushes, rollers and extension poles.</p>
-      <blockquote>“It is through the gaze that many emotions are transmitted. Painting is, for me, a language for sharing them.”</blockquote>
-      <p>She paints women most of all, and through a feminine perspective pays homage without sexualizing the body or taking away its strength. Her deities wear hair of plants, flowers and algae, a symbiosis with nature we should all work with to protect it. Each one travels with a sea creature, its spiritual guide in this life and the next.</p>
-      <p>The people, colors and shapes of wherever she is inspire murals tied to that place. That is what gives her the legitimacy to paint everywhere she lives.</p>
-      <div class="chips">
-        <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">portraits</a>
-        <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">available canvases</a>
-        <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">free diving</a>
-        <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">commission work</a>
-        <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">holbox</a>
-        <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">sailing</a>
-        <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">more reels on instagram ↗</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -617,27 +403,29 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;background:rgba(17,1
 
 <footer>
   <div class="wrap foot">
-    <div>
-      <div class="big">Let the sea <span>guide you.</span></div>
-      <small>Gaïa Pirateza · Utila, Islas de la Bahía, Honduras · Travels for projects</small>
-    </div>
+    <div>Gaïa Pirateza · Utila, Honduras</div>
     <nav>
       <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://wa.me/50488034197" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="mailto:gaia.pirateza@gmail.com">gaia.pirateza@gmail.com</a>
-      <a href="#top">Back to top</a>
+      <a href="mailto:gaia.pirateza@gmail.com">Email</a>
+      <a href="#top">Top</a>
     </nav>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
-  <figure style="margin:0;display:contents">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork">
+  <div class="lb-in">
     <img id="lbImg" src="" alt="">
-    <figcaption id="lbCap"></figcaption>
-  </figure>
-  <button type="button" class="prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <button type="button" class="next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button type="button" class="x" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lb-text">
+      <div class="label" id="lbWhere"></div>
+      <h3 id="lbCap"></h3>
+      <div id="lbStory"></div>
+      <div class="count" id="lbCount"></div>
+    </div>
+  </div>
+  <button type="button" class="prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button type="button" class="x" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div class="toast" id="toast">Copied</div>
 
@@ -646,12 +434,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;background:rgba(17,1
   document.documentElement.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* nav shadow */
-  var nav = document.getElementById('nav');
-  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 20); };
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  /* hero slideshow: one painting every 4 seconds */
+  /* hero slideshow, one image every 5 seconds */
   var slides = Array.prototype.slice.call(document.querySelectorAll('#slides img'));
   var dots = document.getElementById('dots'), tEl = document.getElementById('slideT'), wEl = document.getElementById('slideW');
   var cur = 0, timer = null;
@@ -663,51 +446,46 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;background:rgba(17,1
     cur = (i + slides.length) % slides.length;
     slides.forEach(function(s, k){ s.classList.toggle('on', k === cur); });
     Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === cur); d.setAttribute('aria-selected', k === cur); });
-    tEl.textContent = slides[cur].getAttribute('data-t'); wEl.textContent = slides[cur].getAttribute('data-w');
+    tEl.textContent = slides[cur].getAttribute('data-t'); wEl.textContent = '· ' + slides[cur].getAttribute('data-w');
   }
-  function restart(){ clearInterval(timer); if (!reduce) timer = setInterval(function(){ go(cur + 1); }, 4000); }
+  function restart(){ clearInterval(timer); if (!reduce) timer = setInterval(function(){ go(cur + 1); }, 5000); }
   go(0); restart();
   document.addEventListener('visibilitychange', function(){ if (document.hidden) clearInterval(timer); else restart(); });
 
-  /* reveal on scroll */
+  /* reveal */
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {rootMargin:'0px 0px -4% 0px', threshold:0});
+    var io = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:0});
     els.forEach(function(el){ io.observe(el); });
   } else { els.forEach(function(el){ el.classList.add('in'); }); }
 
-  /* videos: play silently while on screen, pause when not */
+  /* videos play silently while on screen */
   var vids = Array.prototype.slice.call(document.querySelectorAll('#clips video'));
   if ('IntersectionObserver' in window) {
-    var vo = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ var v = e.target; if (e.isIntersecting && !reduce) { v.play().catch(function(){}); } else { v.pause(); } });
-    }, {threshold:.35});
+    var vo = new IntersectionObserver(function(entries){ entries.forEach(function(e){ var v = e.target; if (e.isIntersecting && !reduce) { v.play().catch(function(){}); } else { v.pause(); } }); }, {threshold:.35});
     vids.forEach(function(v){ vo.observe(v); });
   }
   vids.forEach(function(v){ v.addEventListener('click', function(){ v.muted = false; }); });
 
-  /* canvas reef controls */
-  var reef = document.getElementById('reef');
-  function stepReef(dir){ var w = reef.querySelector('.canvas').getBoundingClientRect().width + 22; reef.scrollBy({left: dir * w, behavior:'smooth'}); }
-  document.getElementById('reefPrev').addEventListener('click', function(){ stepReef(-1); });
-  document.getElementById('reefNext').addEventListener('click', function(){ stepReef(1); });
-  reef.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { e.preventDefault(); stepReef(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stepReef(-1); } });
-
-  /* lightbox */
-  var items = Array.prototype.slice.call(document.querySelectorAll('[data-lb]'));
-  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), li = 0;
-  function show(i){ li = (i + items.length) % items.length; var el = items[li]; lbImg.src = el.getAttribute('data-lb'); lbImg.alt = el.querySelector('img') ? el.querySelector('img').alt : ''; lbCap.textContent = el.getAttribute('data-cap') || ''; lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  /* lightbox with the story of each piece */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbWhere = document.getElementById('lbWhere'), lbStory = document.getElementById('lbStory'), lbCount = document.getElementById('lbCount'), li = 0;
+  function show(i){
+    li = (i + items.length) % items.length; var el = items[li], img = el.querySelector('img');
+    lbImg.src = img.getAttribute('src'); lbImg.alt = img.alt;
+    lbCap.textContent = el.getAttribute('data-cap'); lbWhere.textContent = el.getAttribute('data-where') || '';
+    var s = el.querySelector('.story'); lbStory.innerHTML = s ? s.innerHTML : '';
+    lbCount.textContent = (li + 1) + ' / ' + items.length;
+    lb.classList.add('open'); lb.scrollTop = 0; document.body.style.overflow = 'hidden';
+  }
   function hide(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
-  items.forEach(function(el, i){ el.addEventListener('click', function(){ show(i); }); el.setAttribute('tabindex','0'); el.setAttribute('role','button'); el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } }); });
+  items.forEach(function(el, i){ el.setAttribute('role','button'); el.addEventListener('click', function(e){ e.preventDefault(); show(i); }); el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } }); });
   document.getElementById('lbClose').addEventListener('click', hide);
   document.getElementById('lbPrev').addEventListener('click', function(){ show(li - 1); });
   document.getElementById('lbNext').addEventListener('click', function(){ show(li + 1); });
-  lb.addEventListener('click', function(e){ if (e.target === lb) hide(); });
   document.addEventListener('keydown', function(e){ if (!lb.classList.contains('open')) return; if (e.key === 'Escape') hide(); if (e.key === 'ArrowRight') show(li + 1); if (e.key === 'ArrowLeft') show(li - 1); });
 
-  /* quote form: build a message, hand it to WhatsApp or mail, or copy it */
+  /* contact form: build a message, hand it to WhatsApp or mail, or copy it */
   var form = document.getElementById('quoteForm'), preview = document.getElementById('preview'), toast = document.getElementById('toast');
   function v(id){ return document.getElementById(id).value.trim(); }
   function message(){
@@ -716,12 +494,9 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;background:rgba(17,1
     if (v('qPlace')) lines.push('Where: ' + v('qPlace'));
     lines.push('Project: ' + v('qType'));
     if (v('qSize')) lines.push('Wall size: ' + v('qSize'));
-    if (v('qBudget')) lines.push('Budget: ' + v('qBudget'));
-    if (v('qWhen')) lines.push('When: ' + v('qWhen'));
     if (v('qMsg')) lines.push('', v('qMsg'));
     var f = document.getElementById('qPhoto').files[0];
     lines.push('', f ? 'I\'ll attach a photo of the wall (' + f.name + ').' : 'I can send a photo of the wall with its dimensions.');
-    lines.push('', 'Sent from gaiapirateza site');
     return lines.join('\n');
   }
   function flash(txt){ toast.textContent = txt; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
