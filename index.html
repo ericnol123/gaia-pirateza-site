@@ -104,7 +104,28 @@ section.alt{background:var(--paper2)}
 .clip figcaption{padding-top:.6rem;font-size:.85rem;color:var(--muted)}
 @media (max-width:860px){.clips{grid-template-columns:repeat(2,1fr)}}
 
-/* process */
+/* process: a route of five stops, each with one of her own process photos */
+.proc-head{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.proc-head h2{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:300;margin-top:.6rem}
+.diptych{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.diptych .dp{aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;background:var(--paper2)}
+.diptych img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.diptych .dp:hover img{transform:scale(1.03)}
+.diptych figcaption{grid-column:1/-1;font-size:.8rem;color:var(--muted);padding-top:.4rem}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2vw,28px);position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:1px;background:var(--line)}
+.stop{position:relative;padding-bottom:1.6rem}
+.stop .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper2);margin-bottom:1.1rem}
+.stop .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);filter:saturate(.92)}
+.stop:hover .ph img{transform:scale(1.04);filter:saturate(1)}
+.stop .n{position:absolute;left:10px;top:6px;font-size:clamp(2.4rem,4vw,3.6rem);font-weight:300;line-height:1;color:#fff;letter-spacing:-.03em;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.stop h4{font-size:1rem;font-weight:500;margin-bottom:.4rem}
+.stop p{font-size:.9rem;color:var(--muted);font-weight:300}
+.stop.key h4::after{content:"the one rule";display:block;margin-top:.25rem;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.stop.key .ph{outline:1px solid var(--ink);outline-offset:4px}
+@media (max-width:960px){.route{grid-template-columns:repeat(3,1fr)}.proc-head{grid-template-columns:1fr;align-items:start}}
+@media (max-width:560px){.route{grid-template-columns:repeat(2,1fr)}}
+/* old steps */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;counter-reset:step}
 .step{border-top:1px solid var(--ink);padding-top:1rem}
 .step::before{counter-increment:step;content:"0" counter(step);display:block;font-size:.72rem;letter-spacing:.2em;color:var(--muted);margin-bottom:.8rem}
@@ -331,22 +352,27 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   </div>
 </section>
 
-<section id="process">
+<section id="process" class="process">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="proc-head reveal">
       <div>
         <div class="label">05 — Commissioning a mural</div>
-        <h2>How it works</h2>
+        <h2>From a photo of your wall<br>to the last layer.</h2>
+        <p class="muted" style="max-width:44ch;font-weight:300;margin-top:1rem">A mural is painted in layers, in a set order, so the light reads as one. That is why the sketch is agreed before the first brush touches the wall, and why a good brief at the start is most of the work.</p>
       </div>
-      <p>Light is unified by painting layers in a specific order, so the sketch is locked before the first brush touches the wall.</p>
+      <figure class="diptych" aria-label="The same wall, as a sketch and finished">
+        <div class="dp" data-cap="Spot 13, Paris: the sketch on the wall" tabindex="0"><img src="images/dora-sketch.jpg" alt="Line sketch of a portrait drawn on a white wall, Gaïa on a ladder" loading="lazy"></div>
+        <div class="dp" data-cap="Spot 13, Paris: the finished wall" tabindex="0"><img src="images/dora.jpg" alt="The finished turquoise and violet portrait of Dora María Téllez on the same wall" loading="lazy"></div>
+        <figcaption>The same wall in Paris: the sketch, then the mural.</figcaption>
+      </figure>
     </div>
-    <div class="steps reveal">
-      <div class="step"><h4>Talk</h4><p>Your project, your budget, and references of art you like.</p></div>
-      <div class="step"><h4>Your wall</h4><p>A photo of the wall with its dimensions, indoors or out.</p></div>
-      <div class="step"><h4>Digital sketch</h4><p>Gaïa draws a sketch and adjusts it until it matches your vision.</p></div>
-      <div class="step"><h4>Sketch approved</h4><p>Once approved, nothing changes: last-minute edits break the layered light.</p></div>
-      <div class="step"><h4>Painting</h4><p>Brushes, rollers, extension poles. Then your wall has colour.</p></div>
-    </div>
+    <ol class="route reveal">
+      <li class="stop"><div class="ph"><img src="images/paint-pots.jpg" alt="Pots of turquoise, violet, orange and gold acrylic paint" loading="lazy"><span class="n">01</span></div><h4>We talk</h4><p>Your project, your budget, and a few images of art you love. Gaïa tells you what the wall can take.</p></li>
+      <li class="stop"><div class="ph"><img src="images/ceiling-sky.jpg" alt="Gaïa painting clouds on a ceiling with a roller on an extension pole" loading="lazy"><span class="n">02</span></div><h4>Your wall</h4><p>Send a photo with its dimensions. Indoors or out, ceiling or shutter, boat or facade.</p></li>
+      <li class="stop"><div class="ph"><img src="images/dora-sketch.jpg" alt="Line sketch of a portrait on a white wall" loading="lazy"><span class="n">03</span></div><h4>Digital sketch</h4><p>She draws the mural over your photo and adjusts it with you until it matches your vision.</p></li>
+      <li class="stop key"><div class="ph"><img src="images/deja-process.jpg" alt="Gaïa on a ladder painting the first layers of a green and violet mural" loading="lazy"><span class="n">04</span></div><h4>Sketch approved</h4><p>From here nothing changes. The layers are painted in an order that unifies the light, so a late edit would show.</p></li>
+      <li class="stop"><div class="ph"><img src="images/process-pink.jpg" alt="Gaïa painting a magenta mural on a street wall" loading="lazy"><span class="n">05</span></div><h4>Painting</h4><p>Brushes, rollers and extension poles. A few days to a few weeks, depending on the wall. Then it has colour.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -468,12 +494,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   vids.forEach(function(v){ v.addEventListener('click', function(){ v.muted = false; }); });
 
   /* lightbox with the story of each piece */
-  var items = Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.work, .diptych .dp'));
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbWhere = document.getElementById('lbWhere'), lbStory = document.getElementById('lbStory'), lbCount = document.getElementById('lbCount'), li = 0;
   function show(i){
     li = (i + items.length) % items.length; var el = items[li], img = el.querySelector('img');
     lbImg.src = img.getAttribute('src'); lbImg.alt = img.alt;
-    lbCap.textContent = el.getAttribute('data-cap'); lbWhere.textContent = el.getAttribute('data-where') || '';
+    lbCap.textContent = el.getAttribute('data-cap'); lbWhere.textContent = el.getAttribute('data-where') || (el.classList.contains('dp') ? 'Process' : '');
     var s = el.querySelector('.story'); lbStory.innerHTML = s ? s.innerHTML : '';
     lbCount.textContent = (li + 1) + ' / ' + items.length;
     lb.classList.add('open'); lb.scrollTop = 0; document.body.style.overflow = 'hidden';
