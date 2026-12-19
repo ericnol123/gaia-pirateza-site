@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a review for Gaïa Pirateza</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Worked with Gaïa Pirateza? Leave a review of your mural or painting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;--paper2:#f6f5f2;--ink:#151515;--muted:#707070;--line:#e4e2dd;--accent:#1d9ca3;
+  --sans:'Manrope',ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  /* layout: one quiet column, a painting on the left on wide screens */
+  --gutter:clamp(18px,4vw,56px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2{margin:0;font-weight:300;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.nav{border-bottom:1px solid var(--line)}
+.nav div{max-width:1240px;margin:0 auto;padding:0 var(--gutter);height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{text-decoration:none;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.nav a.back{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.page{max-width:1240px;margin:0 auto;padding:clamp(32px,6vw,72px) var(--gutter);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,80px);align-items:start}
+.page figure{margin:0;position:sticky;top:24px}
+.page figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.page figcaption{font-size:.8rem;color:var(--muted);padding-top:.5rem}
+h1{font-size:clamp(2rem,4.4vw,3.2rem);margin:.6rem 0 1rem}
+.lede{color:var(--muted);font-weight:300;max-width:52ch;margin-bottom:2rem}
+form{display:grid;gap:1.1rem;grid-template-columns:1fr 1fr}
+.field{display:grid;gap:.35rem}
+.full{grid-column:1/-1}
+label,.legend{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+input[type=text],select,textarea{width:100%;padding:.8rem .9rem;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:.95rem;border-radius:0}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.stars{display:flex;gap:.3rem;flex-direction:row-reverse;justify-content:flex-end}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:1.9rem;letter-spacing:0;color:var(--line);cursor:pointer;text-transform:none;line-height:1}
+.stars input:checked ~ label,.stars label:hover,.stars label:hover ~ label{color:var(--accent)}
+.stars input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.92rem;color:#333;text-transform:none;letter-spacing:0}
+.check input{margin-top:.3rem;width:18px;height:18px;accent-color:var(--ink)}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.3rem}
+.btn{display:inline-flex;align-items:center;padding:.8rem 1.4rem;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font:inherit;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hint{font-size:.82rem;color:var(--muted)}
+.error{color:#b3261e;font-size:.85rem;display:none}
+.error.show{display:block}
+.preview{display:none;padding:1rem;border:1px dashed var(--line);white-space:pre-wrap;font-size:.9rem;color:#333}
+.preview.show{display:block}
+.thanks{display:none;padding:1.6rem;background:var(--paper2);border:1px solid var(--line)}
+.thanks.show{display:block}
+.thanks h2{font-size:1.6rem;margin-bottom:.5rem}
+footer{border-top:1px solid var(--line);padding:28px var(--gutter);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+@media (max-width:860px){.page{grid-template-columns:1fr}.page figure{position:static;max-width:360px}}
+@media (max-width:560px){form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div><a class="brand" href="index.html">Gaïa Pirateza</a><a class="back" href="index.html#reviews">See her work</a></div></header>
+
+<main class="page">
+  <figure>
+    <img src="images/treetop-gaia.jpg" alt="Gaïa sitting on top of the reef mural she painted for TreeTop Suites in Roatán">
+    <figcaption>TreeTop Suites &amp; Resort, Roatán</figcaption>
+  </figure>
+
+  <div>
+    <div class="label">Leave a review</div>
+    <h1>How was it to work with Gaïa?</h1>
+    <p class="lede">Thank you for letting her paint for you. A few honest lines help the next person decide on their wall. Your review goes to Gaïa first, and she adds it to her website.</p>
+
+    <form id="rv" novalidate>
+      <div class="field"><label for="rName">Your name</label><input id="rName" type="text" autocomplete="name" placeholder="Ana R."></div>
+      <div class="field"><label for="rPlace">Where</label><input id="rPlace" type="text" placeholder="Utila, Roatán, Madeira…"></div>
+      <div class="field full"><label for="rProject">What she painted for you</label>
+        <select id="rProject">
+          <option value="">Choose one</option>
+          <option>A mural for my business</option>
+          <option>A mural for my home</option>
+          <option>A mural for a hotel or rental</option>
+          <option>A canvas or portrait</option>
+          <option>A marine life portrait</option>
+          <option>Something else</option>
+        </select></div>
+      <div class="field full">
+        <span class="legend" id="starsLabel">Your rating (optional)</span>
+        <div class="stars" role="radiogroup" aria-labelledby="starsLabel">
+          <input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5 stars">★</label>
+          <input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4 stars">★</label>
+          <input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3 stars">★</label>
+          <input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2 stars">★</label>
+          <input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1 star">★</label>
+        </div>
+      </div>
+      <div class="field full"><label for="rText">Your review</label><textarea id="rText" placeholder="What was the process like? How does the wall feel now?"></textarea></div>
+      <div class="field full"><label class="check" for="rOk"><input type="checkbox" id="rOk" checked> Gaïa may publish this review on her website with my name and project.</label></div>
+      <p class="error full" id="err">Please write a few words and add your name.</p>
+      <div class="actions full">
+        <button type="submit" class="btn">Send on WhatsApp</button>
+        <button type="button" class="btn ghost" id="bMail">Send by email</button>
+        <button type="button" class="btn ghost" id="bCopy">Copy review</button>
+      </div>
+      <p class="hint full">Nothing is sent from this page. Your review opens in WhatsApp or your mail app so you can read it before sending. If neither opens, copy it and send it to +504 8803 4197 or gaia.pirateza@gmail.com. A photo of your wall is welcome too.</p>
+      <div class="preview full" id="pv"></div>
+    </form>
+
+    <div class="thanks" id="thanks" role="status">
+      <h2>Thank you.</h2>
+      <p class="hint">Send the message that just opened, and Gaïa will add your review to her website. <a href="index.html">Back to her work</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>Gaïa Pirateza · Utila, Honduras</footer>
+
+<script>
+(function(){
+  var f = document.getElementById('rv'), err = document.getElementById('err'), pv = document.getElementById('pv'), thanks = document.getElementById('thanks');
+  function v(id){ return document.getElementById(id).value.trim(); }
+  function stars(){ var c = document.querySelector('input[name="stars"]:checked'); return c ? +c.value : 0; }
+  function ok(){ var good = v('rName') && v('rText').length > 5; err.classList.toggle('show', !good); return good; }
+  function message(){
+    var s = stars(), lines = ['Review for your website, Gaïa:', ''];
+    lines.push('“' + v('rText') + '”', '');
+    lines.push('Name: ' + v('rName'));
+    if (v('rPlace')) lines.push('Where: ' + v('rPlace'));
+    if (v('rProject')) lines.push('Project: ' + v('rProject'));
+    if (s) lines.push('Rating: ' + s + '/5');
+    lines.push(document.getElementById('rOk').checked ? 'OK to publish with my name.' : 'Please keep this private.');
+    return lines.join('\n');
+  }
+  function done(){ pv.textContent = message(); pv.classList.add('show'); thanks.classList.add('show'); }
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); if (!ok()) return; done();
+    var a = document.createElement('a'); a.href = 'https://wa.me/50488034197?text=' + encodeURIComponent(message()); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById('bMail').addEventListener('click', function(){
+    if (!ok()) return; done();
+    window.location.href = 'mailto:gaia.pirateza@gmail.com?subject=' + encodeURIComponent('A review for your website') + '&body=' + encodeURIComponent(message());
+  });
+  document.getElementById('bCopy').addEventListener('click', function(){
+    if (!ok()) return; done();
+    try { navigator.clipboard.writeText(message()).catch(function(){}); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

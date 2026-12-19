@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Gaïa Pirateza, muralist and painter based in Utila, Honduras. Personal murals, commissioned work and canvases in Honduras, Mexico, France, Spain, Portugal and Italy.">
+<meta name="description" content="Gaïa Pirateza, professional muralist and painter based in Utila, Honduras. Commissioned murals, personal murals, canvases and marine life portraits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -23,9 +23,10 @@
   --line:#e4e2dd;
   --accent:#1d9ca3;
   --sans:'Manrope',ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
-  /* layout: one column, 1240px measure, generous white space, three-up grids that stack on phones */
+  /* layout: one column, 1240px measure; galleries are justified rows that keep every photo's own shape */
   --measure:1240px;
   --gutter:clamp(18px,4vw,56px);
+  --row:250px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -45,17 +46,16 @@ button{font:inherit;color:inherit}
 .btn:hover{background:#fff;color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:#fff}
-.link{text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
-.link:hover{border-color:var(--ink)}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
-.brand{text-decoration:none;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
-.nav ul{list-style:none;display:flex;gap:1.6rem;margin:0;padding:0}
-.nav ul a{text-decoration:none;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.brand{text-decoration:none;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.nav ul{list-style:none;display:flex;gap:1.3rem;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s;white-space:nowrap}
 .nav ul a:hover{color:var(--ink)}
-@media (max-width:900px){.nav ul{display:none}}
+.nav .cta{display:none}
+@media (max-width:1080px){.nav ul{display:none}.nav .cta{display:inline-flex;padding:.55rem 1rem;font-size:.7rem}}
 
 /* hero */
 .hero{padding:clamp(28px,5vw,56px) 0 0}
@@ -80,21 +80,20 @@ section.alt{background:var(--paper2)}
 .sec-head p{color:var(--muted);max-width:48ch;font-weight:300}
 @media (max-width:760px){.sec-head{grid-template-columns:1fr}}
 
-/* work grids */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,32px) clamp(14px,2vw,24px)}
-.grid.four{grid-template-columns:repeat(4,1fr)}
-.grid.five{grid-template-columns:repeat(5,1fr)}
-.work{cursor:zoom-in;text-decoration:none}
-.work .ph{aspect-ratio:4/5;overflow:hidden;background:var(--paper2)}
-.work.wide .ph{aspect-ratio:3/2}
+/* galleries: justified rows, every photo keeps its own proportions, order reads left to right */
+.just{display:flex;flex-wrap:wrap;gap:clamp(20px,2.4vw,30px) clamp(12px,1.6vw,20px)}
+.just::after{content:"";flex:999 1 0}
+.work{flex:var(--ar) 1 calc(var(--ar) * var(--row));min-width:0;cursor:zoom-in;text-decoration:none}
+.work .ph{position:relative;aspect-ratio:var(--ar);overflow:hidden;background:var(--paper2)}
 .work img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .work:hover img{transform:scale(1.03)}
-.work .cap{padding-top:.7rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font-size:.9rem}
+.work .more{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .55rem}
+.work .cap{padding-top:.6rem;display:flex;flex-direction:column;gap:.05rem;font-size:.88rem;line-height:1.35}
 .work .cap b{font-weight:500}
-.work .cap span{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.work .cap span{color:var(--muted);font-size:.78rem}
 .work .story{display:none}
-@media (max-width:860px){.grid,.grid.four,.grid.five{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.grid,.grid.four,.grid.five{grid-template-columns:1fr}.work .ph{aspect-ratio:4/4.6}}
+section.alt .work .ph{background:#ebe9e4}
+@media (max-width:640px){:root{--row:150px}}
 
 /* videos */
 .clips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);align-items:start}
@@ -124,14 +123,7 @@ section.alt{background:var(--paper2)}
 .stop.key h4::after{content:"the one rule";display:block;margin-top:.25rem;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500}
 @media (max-width:960px){.route{grid-template-columns:repeat(3,1fr)}.proc-head{grid-template-columns:1fr;align-items:start}}
 @media (max-width:560px){.route{grid-template-columns:repeat(2,1fr)}}
-/* old steps */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;counter-reset:step}
-.step{border-top:1px solid var(--ink);padding-top:1rem}
-.step::before{counter-increment:step;content:"0" counter(step);display:block;font-size:.72rem;letter-spacing:.2em;color:var(--muted);margin-bottom:.8rem}
-.step h4{font-size:1rem;font-weight:500;margin-bottom:.4rem}
-.step p{font-size:.9rem;color:var(--muted);font-weight:300}
-@media (max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
 
 /* about */
 .about-grid{display:grid;grid-template-columns:2fr 3fr;gap:clamp(28px,5vw,80px);align-items:start}
@@ -167,6 +159,19 @@ section.alt{background:var(--paper2)}
 @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.form{grid-template-columns:1fr}}
 
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.review{margin:0;padding:1.6rem;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:1rem}
+.review blockquote{margin:0;font-size:1.02rem;line-height:1.55;font-weight:300}
+.review .stars{color:var(--accent);letter-spacing:.15em;font-size:.9rem}
+.review figcaption{margin-top:auto;font-size:.85rem}
+.review figcaption b{display:block;font-weight:500}
+.review figcaption span{color:var(--muted);font-size:.8rem}
+.reviews-empty{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-weight:300}
+.review-cta{margin-top:clamp(24px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:1.6rem;background:#fff;border:1px solid var(--line)}
+.review-cta h3{font-size:1.3rem;font-weight:400;margin-bottom:.3rem}
+@media (max-width:860px){.reviews{grid-template-columns:1fr}}
+
 /* footer */
 footer{border-top:1px solid var(--line);padding:32px 0 40px}
 .foot{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -174,20 +179,24 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--ink)}
 
-/* lightbox with the story of the piece */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,.97);display:none;overflow:auto}
+/* lightbox: the project's photos with its story */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,.98);display:none;overflow:auto}
 .lb.open{display:block}
-.lb-in{min-height:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(20px,4vw,56px);padding:clamp(56px,8vh,80px) var(--gutter) 48px;max-width:1400px;margin:0 auto;align-items:center}
-.lb-in img{width:100%;max-height:82vh;object-fit:contain;background:var(--paper2)}
+.lb-in{min-height:100%;display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(20px,4vw,56px);padding:clamp(56px,8vh,80px) var(--gutter) 48px;max-width:1440px;margin:0 auto;align-items:center}
+.lb-main img{width:100%;max-height:74vh;object-fit:contain;background:var(--paper2)}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs button{width:72px;height:54px;padding:0;border:1px solid transparent;background:var(--paper2);cursor:pointer;opacity:.6;transition:opacity .2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--ink)}
 .lb-text h3{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:300;margin:.5rem 0 1rem}
 .lb-text p{color:#333;font-weight:300;font-size:.95rem;max-width:46ch}
 .lb-text p+p{margin-top:.8rem}
 .lb-text .count{margin-top:1.6rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.lb button{position:fixed;background:#fff;border:1px solid var(--line);width:44px;height:44px;cursor:pointer;display:grid;place-items:center;z-index:101}
-.lb button:hover{border-color:var(--ink)}
+.lb>button{position:fixed;background:#fff;border:1px solid var(--line);width:44px;height:44px;cursor:pointer;display:grid;place-items:center;z-index:101}
+.lb>button:hover{border-color:var(--ink)}
 .lb .x{top:16px;right:16px}.lb .prev{left:12px;top:50%;transform:translateY(-50%)}.lb .next{right:12px;top:50%;transform:translateY(-50%)}
 .lb svg{width:18px;height:18px}
-@media (max-width:860px){.lb-in{grid-template-columns:1fr;align-items:start;padding-top:72px}.lb-in img{max-height:60vh}}
+@media (max-width:860px){.lb-in{grid-template-columns:1fr;align-items:start;padding-top:72px}.lb-main img{max-height:56vh}}
 
 /* reveal */
 .reveal{transition:opacity .6s ease,transform .6s ease}
@@ -203,14 +212,16 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   <div class="wrap">
     <a class="brand" href="#top">Gaïa Pirateza</a>
     <ul>
-      <li><a href="#personal">Personal</a></li>
-      <li><a href="#commissions">Commissions</a></li>
-      <li><a href="#canvases">Canvases</a></li>
-      <li><a href="#motion">Video</a></li>
-      <li><a href="#process">Process</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#commissions">Commissions</a></li>
+      <li><a href="#personal">Personal</a></li>
+      <li><a href="#canvases">Canvases</a></li>
+      <li><a href="#marine">Marine life</a></li>
+      <li><a href="#process">Process</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="#reviews">Reviews</a></li>
     </ul>
+    <a class="btn cta" href="#contact">Contact</a>
   </div>
 </header>
 
@@ -220,97 +231,87 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   <div class="wrap">
     <div class="hero-head">
       <div>
-        <div class="label">Muralist &amp; painter · Utila, Honduras</div>
+        <div class="label">Professional muralist &amp; painter · Utila, Honduras</div>
         <h1>Gaïa Pirateza</h1>
       </div>
       <p class="tag">Large-scale murals and canvases. Portraits, sea life and the plants of wherever the wall stands. Painted in Honduras, Mexico, France, Spain, Portugal and Italy.</p>
     </div>
     <div class="slides" id="slides" aria-hidden="true">
       <img class="on" src="images/frigatebirds.jpg" alt="" data-t="The Frigatebirds" data-w="Holbox, Mexico">
+      <img src="images/treetop-gaia.jpg" alt="" data-t="TreeTop Suites &amp; Resort" data-w="Commission · Roatán, Honduras" loading="lazy">
       <img src="images/ophelia-a.jpg" alt="" data-t="Ophelia" data-w="Las Vegas Santa Bárbara, Honduras" loading="lazy">
       <img src="images/impossible-encounter.jpg" alt="" data-t="Impossible Encounter" data-w="La Gomera, Canary Islands" loading="lazy">
       <img src="images/coral-view-a.jpg" alt="" data-t="Coral View dive shop" data-w="Commission · Utila, Honduras" loading="lazy">
-      <img src="images/dora.jpg" alt="" data-t="Dora María Téllez" data-w="Spot 13, Paris" loading="lazy">
       <img src="images/the-scream.jpg" alt="" data-t="The scream" data-w="Acrylic on canvas" loading="lazy">
     </div>
     <div class="slide-bar">
-      <div><b id="slideT">The Frigatebirds</b> <span id="slideW">· Holbox, Mexico</span></div>
+      <div><b id="slideT"></b> <span id="slideW"></span></div>
       <div class="dots" id="dots" role="tablist" aria-label="Choose a painting"></div>
     </div>
   </div>
 </section>
 
-<section id="personal">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="label">01 — Personal work</div>
-        <h2>Murals</h2>
-      </div>
-      <p>Walls Gaïa chose and painted on her own terms, each tied to the place it stands in. Click a piece to read its story.</p>
-    </div>
-    <div class="grid reveal">
-      <a class="work" data-cap="Ode to Utila" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/ode-utila.jpg" alt="Ode to Utila mural: a deity with pothos hair holding a glowing bottle, turquoise sea behind" loading="lazy"></div><div class="cap"><b>Ode to Utila</b><span>Utila, Honduras</span></div>
-        <div class="story"><p>The energy of a small tropical paradise nestled between coral reefs, lush vegetation and mangroves. A photographic portrait of an island resident, recolored into one of Gaïa's characters inspired by Mami Wata, the sea deity.</p><p>Her hair is pothos, found on every street corner. From the bottle she holds comes the essence of the island: pirate-haven magic, the party, and its marine life: eagle rays, seahorses, disco fish and parrotfish.</p></div></a>
-      <a class="work" data-cap="The Frigatebirds" data-where="Holbox, Mexico" tabindex="0"><div class="ph"><img src="images/frigatebirds-detail.jpg" alt="Detail of The Frigatebirds mural, a face with magenta flower hair" loading="lazy"></div><div class="cap"><b>The Frigatebirds</b><span>Holbox, Mexico</span></div>
-        <div class="story"><p>Holbox, the island of a thousand birds endlessly swirling in a vast tropical sky. Frigatebirds have plumage that is not water-repellent, so they steal from those who can dive. Pirates of the air, adapting to survive, like the rest of us.</p><p>Their calm, swirling flight makes her feel at home wherever their silhouettes trace patterns against the sky.</p></div></a>
-      <a class="work" data-cap="Aquatic Danse" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/aquatic-danse.jpg" alt="Aquatic Danse mural: a profile with red petal hair and golden fish on a turquoise wall" loading="lazy"></div><div class="cap"><b>Aquatic Danse</b><span>Utila, Honduras</span></div>
-        <div class="story"><p>Underwater, in the silent blue, watching the fish dance makes you forget that on the surface the world has collapsed and you will have to come up for air. With the mind calmed by that dance, you reach the surface with more serenity.</p><p>This mural is the feeling of freediving.</p></div></a>
-      <a class="work" data-cap="Ophelia" data-where="Las Vegas Santa Bárbara, Honduras" tabindex="0"><div class="ph"><img src="images/ophelia-b.jpg" alt="Ophelia mural: a woman floating underwater among fish and a pink lotus" loading="lazy"></div><div class="cap"><b>Ophelia</b><span>Santa Bárbara, Honduras</span></div>
-        <div class="story"><p>Painted for the first Festival Internacional de Muralismo 1627. A long, low roadside wall became a river: Ophelia drifts face up under the surface, one hand open, among cichlids and lotus flowers.</p></div></a>
-      <a class="work" data-cap="Impossible Encounter" data-where="La Gomera, Canary Islands, Spain" tabindex="0"><div class="ph"><img src="images/impossible-encounter.jpg" alt="Impossible Encounter mural: a violet face with purple flower hair beside a large turquoise fish" loading="lazy"></div><div class="cap"><b>Impossible Encounter</b><span>La Gomera, Spain</span></div>
-        <div class="story"><p>When we pass each other, only a quick exchange of glances and a dreamy smile is possible. The other becomes the object of our fantasies, perfectly molded to our imagination. The ideal is shared, but the encounter remains impossible.</p><p>The entire upper section was painted on an extension pole, with roller and brushes taped to it.</p></div></a>
-      <a class="work" data-cap="Deja que el mar te guíe" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/deja.jpg" alt="Deja que el mar te guíe mural: a violet figure with leaf hair, a yellow fish beside her, framed by blue waves" loading="lazy"></div><div class="cap"><b>Deja que el mar te guíe</b><span>Utila, Honduras</span></div>
-        <div class="story"><p>Inspired by the Xoloitzcuintli, the dogs that guide souls to the afterlife. Because the sea is so dear to her, it seemed natural that this guide through the trials of life would be a marine species. Especially in Utila, the Caribbean diving island.</p></div></a>
-      <a class="work" data-cap="Dora María Téllez" data-where="Spot 13, Paris, France" tabindex="0"><div class="ph"><img src="images/dora.jpg" alt="Turquoise and violet portrait of Dora María Téllez painted under a bridge in Paris" loading="lazy"></div><div class="cap"><b>Dora María Téllez</b><span>Spot 13, Paris</span></div>
-        <div class="story"><p>A historian, politician and former Nicaraguan guerrilla commander, discovered through the documentary <em>Latin America Under Influence</em>. Her strength in defending an ideal of freedom is more than inspiring in the current political climate.</p><p>Painting her portrait was Gaïa's way of resisting.</p></div></a>
-      <a class="work" data-cap="Me Time" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/me-time.jpg" alt="Me Time mural: a violet face with pink leaf hair on a turquoise wooden wall" loading="lazy"></div><div class="cap"><b>Me Time</b><span>Utila, Honduras</span></div>
-        <div class="story"><p>The desire to comfort oneself during low moments, personified by one of her purple characters. The background is a simplified wave; the plants are pothos and hibiscus, the ones you meet everywhere on the island.</p></div></a>
-      <a class="work" data-cap="The Flamingos" data-where="Holbox, Mexico" tabindex="0"><div class="ph"><img src="images/flamingos-detail.jpg" alt="Mini mural on a beach wall: a pair of eyes and pink flamingos over turquoise water" loading="lazy"></div><div class="cap"><b>The Flamingos</b><span>Holbox, Mexico</span></div>
-        <div class="story"><p>Holbox is a key stopover on the migratory route of pink flamingos. They inspired this mini-mural on the sand, where the painted water meets the real one.</p></div></a>
+<section id="about" class="alt">
+  <div class="wrap about-grid">
+    <img class="reveal" src="images/gaia-door.jpg" alt="Gaïa standing in front of a violet door she painted">
+    <div class="reveal">
+      <div class="label">01 — About</div>
+      <h2>Franco-Argentine, self-taught, a sailor.</h2>
+      <p>Gaïa is a self-taught, Franco-Argentine multidisciplinary artist who paints large-scale murals and canvases. Her style is realistic, colourful and deeply linked to the aquatic world: she has always lived near the ocean, or on it, as a sailor. She works in acrylics with brushes, rollers and extension poles.</p>
+      <blockquote>“It is through the gaze that many emotions are transmitted. Painting is, for me, a language for sharing them.”</blockquote>
+      <p>She paints women most of all, and through a feminine perspective pays homage without sexualising the body or taking away its strength. Her deities wear hair of plants, flowers and algae, a symbiosis with nature we should all work with to protect it. Each one travels with a sea creature, its spiritual guide in this life and the next.</p>
+      <p>The people, colours and shapes of wherever she is inspire murals tied to that place. That is what gives her the legitimacy to paint everywhere she lives.</p>
+      <div class="places"><span>Utila</span><span>Holbox</span><span>Paris</span><span>La Gomera</span><span>Madeira</span><span>Casalvecchio</span></div>
     </div>
   </div>
 </section>
 
-<section id="commissions" class="alt">
+<section id="commissions">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <div class="label">02 — Commissioned work</div>
+        <div class="label">02 — Commissioned projects</div>
         <h2>Commissions</h2>
       </div>
-      <p>Walls painted for clients: dive shops, restaurants, homes, holiday rentals, a boat and a town hall. The brief is theirs; the reef is hers.</p>
+      <p>Walls painted for clients: resorts, restaurants, dive shops, homes, holiday rentals, a boat and a town hall. Click a project to see all its photos.</p>
     </div>
-    <div class="grid reveal">
-      <a class="work" data-cap="Coral View dive shop" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/coral-view-a.jpg" alt="Coral reef mural wrapping the blue facade of Coral View dive shop" loading="lazy"></div><div class="cap"><b>Coral View dive shop</b><span>Utila, Honduras</span></div>
-        <div class="story"><p>A coral wall across the whole facade of the dive shop, so the reef the divers go to see starts at the front door.</p></div></a>
-      <a class="work" data-cap="Coral View conference room" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/whale-shark.jpg" alt="Whale shark mural under an orange sunset with golden fish" loading="lazy"></div><div class="cap"><b>Coral View conference room</b><span>Utila, Honduras</span></div>
-        <div class="story"><p>A whale shark at sunset, dolphins under the moon and a sky painted across the ceiling, for the dive shop's conference room.</p></div></a>
-      <a class="work" data-cap="Dolphins under the moon" data-where="Coral View, Utila" tabindex="0"><div class="ph"><img src="images/moon-dolphins.jpg" alt="Two dolphins swimming under a full moon and clouds" loading="lazy"></div><div class="cap"><b>Dolphins under the moon</b><span>Coral View, Utila</span></div>
-        <div class="story"><p>Second wall of the Coral View conference room.</p></div></a>
-      <a class="work" data-cap="The Captain restaurant" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/captain.jpg" alt="Portrait of a smiling sea captain in uniform painted on a pink wall" loading="lazy"></div><div class="cap"><b>The Captain restaurant</b><span>Utila, Honduras</span></div>
-        <div class="story"><p>A portrait of the captain, a ship's wheel at sea and a sextant, painted as framed scenes along the restaurant's outside wall.</p></div></a>
-      <a class="work" data-cap="Wooden shutters" data-where="Private commission" tabindex="0"><div class="ph"><img src="images/shutters.jpg" alt="Gaïa between two painted wooden shutters showing a violet sea deity and an eagle ray" loading="lazy"></div><div class="cap"><b>Wooden shutters</b><span>Private, Utila</span></div>
-        <div class="story"><p>Six shutter panels for a private house: a sea deity, an eagle ray, a turtle and schools of reef fish, so the house reads as one reef when the shutters are closed.</p></div></a>
-      <a class="work" data-cap="Sea turtle shutter" data-where="Private commission" tabindex="0"><div class="ph"><img src="images/shutters-turtle.jpg" alt="Painted shutter with a sea turtle swimming over purple barrel sponges" loading="lazy"></div><div class="cap"><b>Sea turtle</b><span>Shutter panel</span></div>
-        <div class="story"><p>One of the six shutter panels.</p></div></a>
-      <a class="work" data-cap="Reef fish shutter" data-where="Private commission" tabindex="0"><div class="ph"><img src="images/shutters-school.jpg" alt="Painted shutter with a school of pink and violet reef fish" loading="lazy"></div><div class="cap"><b>Reef fish</b><span>Shutter panel</span></div>
-        <div class="story"><p>One of the six shutter panels.</p></div></a>
-      <a class="work" data-cap="Spinner dolphins" data-where="Private home" tabindex="0"><div class="ph"><img src="images/dolphins.jpg" alt="A pod of dolphins swimming under sunlit water, painted on a living room wall" loading="lazy"></div><div class="cap"><b>Spinner dolphins</b><span>Private home</span></div>
-        <div class="story"><p>A pod of dolphins under sunlit water for a living room wall.</p></div></a>
-      <a class="work" data-cap="Living room and child's room" data-where="Private home" tabindex="0"><div class="ph"><img src="images/living-room.jpg" alt="Ocean mural with fish and sea fans painted along a living room wall" loading="lazy"></div><div class="cap"><b>Living room &amp; child's room</b><span>Private home</span></div>
-        <div class="story"><p>An ocean scene with fish and sea fans running along the living room, and a second wall in the child's room.</p></div></a>
-      <a class="work" data-cap="Madeira Airbnbs" data-where="Madeira, Portugal" tabindex="0"><div class="ph"><img src="images/madeira-dance.jpg" alt="Mural of two dancers in traditional Madeiran dress among banana leaves" loading="lazy"></div><div class="cap"><b>Madeira Airbnbs</b><span>Madeira, Portugal</span></div>
-        <div class="story"><p>Traditional dance and the island landscape of Madeira, painted for a set of holiday rentals.</p></div></a>
-      <a class="work" data-cap="Madeira panel" data-where="Madeira, Portugal" tabindex="0"><div class="ph"><img src="images/madeira-poster.jpg" alt="Painted panel of an elderly Madeiran farmer carrying a basket, with the word Madeira below" loading="lazy"></div><div class="cap"><b>Madeira</b><span>Panel, Portugal</span></div>
-        <div class="story"><p>A painted panel for the same rentals: a farmer with his basket against the island's green slopes and sea.</p></div></a>
-      <a class="work" data-cap="Island on The Fly" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/island-on-the-fly.jpg" alt="Tarpon, bonefish and permit painted on the inside of a fishing boat" loading="lazy"></div><div class="cap"><b>Island on The Fly</b><span>Fishing boat, Utila</span></div>
-        <div class="story"><p>Tarpon, bonefish and permit painted inside a flats boat for a fly-fishing business.</p></div></a>
-      <a class="work" data-cap="Utila Dive Center" data-where="Utila, Honduras" tabindex="0"><div class="ph"><img src="images/eagle-ray.jpg" alt="Spotted eagle ray painted on a blue wall" loading="lazy"></div><div class="cap"><b>Utila Dive Center</b><span>Utila, Honduras</span></div>
-        <div class="story"><p>An eagle ray and bottlenose dolphins up the stairwell of the dive center.</p></div></a>
-      <a class="work" data-cap="Casalvecchio town hall" data-where="Casalvecchio, Italy" tabindex="0"><div class="ph"><img src="images/casalvecchio-a.jpg" alt="Large mural of a boy in a white cap holding poppies, covering a building facade in Casalvecchio" loading="lazy"></div><div class="cap"><b>Casalvecchio town hall</b><span>Italy · as assistant</span></div>
-        <div class="story"><p>Two facade murals commissioned by the town hall of Casalvecchio, where Gaïa worked as assistant muralist.</p></div></a>
+<div class="just reveal">
+<a class="work" style="--ar:1.333" data-cap="TreeTop Suites &amp; Resort" data-where="Roatán, Honduras" data-gallery="images/treetop-gaia.jpg|images/treetop-wide.jpg|images/treetop-ray.jpg|images/treetop-turtle.jpg" tabindex="0"><div class="ph"><img src="images/treetop-gaia.jpg" alt="TreeTop Suites &amp; Resort, Roatán, Honduras" loading="lazy"><span class="more">4 photos</span></div><div class="cap"><b>TreeTop Suites &amp; Resort</b><span>Roatán, Honduras</span></div><div class="story"><p>Commissioned by TreeTop Suites &amp; Resort. A reef that runs the length of the wall: a spotted eagle ray, a sea turtle, blue tangs, sponges and coral.</p></div></a>
+<a class="work" style="--ar:1.333" data-cap="The Captain restaurant" data-where="Utila, Honduras" data-gallery="images/captain.jpg|images/captain-wall.jpg|images/captain-wheel.jpg|images/captain-sextant.jpg" tabindex="0"><div class="ph"><img src="images/captain.jpg" alt="The Captain restaurant, Utila, Honduras" loading="lazy"><span class="more">4 photos</span></div><div class="cap"><b>The Captain restaurant</b><span>Utila, Honduras</span></div><div class="story"><p>Commissioned by The Captain restaurant. A portrait of the captain, a ship's wheel at sea and a sextant, painted as framed scenes along the outside wall.</p></div></a>
+<a class="work" style="--ar:1.778" data-cap="Coral View dive shop" data-where="Utila, Honduras" data-gallery="images/coral-view-a.jpg|images/coral-view-b.jpg" tabindex="0"><div class="ph"><img src="images/coral-view-a.jpg" alt="Coral View dive shop, Utila, Honduras" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Coral View dive shop</b><span>Utila, Honduras</span></div><div class="story"><p>A coral wall across the whole facade of the dive shop, so the reef the divers go to see starts at the front door.</p></div></a>
+<a class="work" style="--ar:0.75" data-cap="PAZZO restaurant" data-where="Roatán, Honduras" data-gallery="images/pazzo-a.jpg|images/pazzo-b.jpg|images/pazzo-detail.jpg" tabindex="0"><div class="ph"><img src="images/pazzo-a.jpg" alt="PAZZO restaurant, Roatán, Honduras" loading="lazy"><span class="more">3 photos</span></div><div class="cap"><b>PAZZO restaurant</b><span>Roatán, Honduras</span></div><div class="story"><p>Commissioned by PAZZO restaurant. An Italian street of ochre and rose facades, laundry lines and potted trees, painted along the dining room wall.</p></div></a>
+<a class="work" style="--ar:1.332" data-cap="Wooden shutters" data-where="Private project" data-gallery="images/shutters.jpg|images/shutters-turtle.jpg|images/shutters-school.jpg|images/shutters-fish.jpg|images/shutters-ray.jpg" tabindex="0"><div class="ph"><img src="images/shutters.jpg" alt="Wooden shutters, Private project" loading="lazy"><span class="more">5 photos</span></div><div class="cap"><b>Wooden shutters</b><span>Private project</span></div><div class="story"><p>Shutter panels for a private house: a sea deity, an eagle ray, a turtle and schools of reef fish, so the house reads as one reef when the shutters are closed.</p></div></a>
+<a class="work" style="--ar:1.333" data-cap="Living room &amp; child&#x27;s room" data-where="Private project" data-gallery="images/living-room.jpg" tabindex="0"><div class="ph"><img src="images/living-room.jpg" alt="Living room &amp; child&#x27;s room, Private project" loading="lazy"></div><div class="cap"><b>Living room &amp; child&#x27;s room</b><span>Private project</span></div><div class="story"><p>An ocean scene with fish and sea fans running along the living room, and a second wall in the child's room.</p></div></a>
+<a class="work" style="--ar:1.333" data-cap="Coral View conference room" data-where="Utila, Honduras" data-gallery="images/whale-shark.jpg|images/moon-dolphins.jpg|images/ceiling-sky.jpg" tabindex="0"><div class="ph"><img src="images/whale-shark.jpg" alt="Coral View conference room, Utila, Honduras" loading="lazy"><span class="more">3 photos</span></div><div class="cap"><b>Coral View conference room</b><span>Utila, Honduras</span></div><div class="story"><p>A whale shark at sunset, dolphins under the moon and a sky painted across the ceiling, for the dive shop's conference room.</p></div></a>
+<a class="work" style="--ar:1.333" data-cap="Spinner dolphins" data-where="Private project" data-gallery="images/dolphins.jpg|images/dolphins-process.jpg" tabindex="0"><div class="ph"><img src="images/dolphins.jpg" alt="Spinner dolphins, Private project" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Spinner dolphins</b><span>Private project</span></div><div class="story"><p>A pod of dolphins under sunlit water for a living room wall.</p></div></a>
+<a class="work" style="--ar:1.398" data-cap="Madeira Airbnbs" data-where="Madeira, Portugal" data-gallery="images/madeira-dance.jpg|images/madeira-poster.jpg" tabindex="0"><div class="ph"><img src="images/madeira-dance.jpg" alt="Madeira Airbnbs, Madeira, Portugal" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Madeira Airbnbs</b><span>Madeira, Portugal</span></div><div class="story"><p>Traditional dance and the island landscape of Madeira, painted for a set of holiday rentals.</p></div></a>
+<a class="work" style="--ar:1.333" data-cap="Island on The Fly" data-where="Utila, Honduras" data-gallery="images/island-on-the-fly.jpg" tabindex="0"><div class="ph"><img src="images/island-on-the-fly.jpg" alt="Island on The Fly, Utila, Honduras" loading="lazy"></div><div class="cap"><b>Island on The Fly</b><span>Utila, Honduras</span></div><div class="story"><p>Tarpon, bonefish and permit painted inside a flats boat for a fly-fishing business.</p></div></a>
+<a class="work" style="--ar:0.75" data-cap="Utila Dive Center" data-where="Utila, Honduras" data-gallery="images/eagle-ray.jpg|images/udc-dolphins.jpg" tabindex="0"><div class="ph"><img src="images/eagle-ray.jpg" alt="Utila Dive Center, Utila, Honduras" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Utila Dive Center</b><span>Utila, Honduras</span></div><div class="story"><p>An eagle ray and bottlenose dolphins up the stairwell of Utila Dive Center (UDC).</p></div></a>
+<a class="work" style="--ar:0.654" data-cap="Casalvecchio town hall" data-where="Casalvecchio, Italy · assistant" data-gallery="images/casalvecchio-a.jpg|images/casalvecchio-b.jpg" tabindex="0"><div class="ph"><img src="images/casalvecchio-a.jpg" alt="Casalvecchio town hall, Casalvecchio, Italy · assistant" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Casalvecchio town hall</b><span>Casalvecchio, Italy · assistant</span></div><div class="story"><p>Two facade murals commissioned by the town hall of Casalvecchio, where Gaïa worked as assistant muralist.</p></div></a>
+</div>
+  </div>
+</section>
+
+<section id="personal" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="label">03 — Personal projects</div>
+        <h2>Personal murals</h2>
+      </div>
+      <p>Walls Gaïa chose and painted on her own terms, each tied to the place it stands in. Click a piece to read its story.</p>
     </div>
+<div class="just reveal">
+<a class="work" style="--ar:0.562" data-cap="Ode to Utila" data-where="Utila, Honduras" data-gallery="images/ode-utila.jpg|images/ode-utila-detail.jpg" tabindex="0"><div class="ph"><img src="images/ode-utila.jpg" alt="Ode to Utila, Utila, Honduras" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Ode to Utila</b><span>Utila, Honduras</span></div><div class="story"><p>The energy of a small tropical paradise nestled between coral reefs, lush vegetation and mangroves. A photographic portrait of an island resident, recolored into one of Gaïa's characters inspired by Mami Wata, the sea deity.</p><p>Her hair is pothos, found on every street corner. From the bottle she holds comes the essence of the island: pirate-haven magic, the party, and its marine life: eagle rays, seahorses, disco fish and parrotfish.</p></div></a>
+<a class="work" style="--ar:1.778" data-cap="Ophelia" data-where="Las Vegas Santa Bárbara, Honduras" data-gallery="images/ophelia-a.jpg|images/ophelia-b.jpg" tabindex="0"><div class="ph"><img src="images/ophelia-a.jpg" alt="Ophelia, Las Vegas Santa Bárbara, Honduras" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Ophelia</b><span>Las Vegas Santa Bárbara, Honduras</span></div><div class="story"><p>Mural done for the 1st Festival Internacional de Muralismo 1627.</p></div></a>
+<a class="work" style="--ar:1.333" data-cap="The Frigatebirds" data-where="Holbox, Mexico" data-gallery="images/frigatebirds.jpg|images/frigatebirds-detail.jpg" tabindex="0"><div class="ph"><img src="images/frigatebirds.jpg" alt="The Frigatebirds, Holbox, Mexico" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>The Frigatebirds</b><span>Holbox, Mexico</span></div><div class="story"><p>Holbox, the island of a thousand birds endlessly swirling in a vast tropical sky. Frigatebirds have plumage that is not water-repellent, so they steal from those who can dive. Pirates of the air, adapting to survive, like the rest of us.</p><p>Their calm, swirling flight makes her feel at home wherever their silhouettes trace patterns against the sky.</p></div></a>
+<a class="work" style="--ar:1.776" data-cap="The Flamingos" data-where="Holbox, Mexico" data-gallery="images/flamingos.jpg|images/flamingos-detail.jpg" tabindex="0"><div class="ph"><img src="images/flamingos.jpg" alt="The Flamingos, Holbox, Mexico" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>The Flamingos</b><span>Holbox, Mexico</span></div><div class="story"><p>As Holbox is a key stopover on the migratory route of pink flamingos, they inspired this mini-mural on the beach.</p></div></a>
+<a class="work" style="--ar:0.75" data-cap="Me Time" data-where="Utila, Honduras" data-gallery="images/me-time.jpg" tabindex="0"><div class="ph"><img src="images/me-time.jpg" alt="Me Time, Utila, Honduras" loading="lazy"></div><div class="cap"><b>Me Time</b><span>Utila, Honduras</span></div><div class="story"><p>The desire to comfort oneself during low moments, personified by one of her purple characters. The background is a simplified wave; the plants are pothos and hibiscus, the ones you meet everywhere on the island.</p></div></a>
+<a class="work" style="--ar:0.75" data-cap="Aquatic Danse" data-where="Utila, Honduras" data-gallery="images/aquatic-danse.jpg" tabindex="0"><div class="ph"><img src="images/aquatic-danse.jpg" alt="Aquatic Danse, Utila, Honduras" loading="lazy"></div><div class="cap"><b>Aquatic Danse</b><span>Utila, Honduras</span></div><div class="story"><p>Underwater, in the silent blue, watching the fish dance makes you forget that on the surface the world has collapsed and you will have to come up for air. With the mind calmed by that dance, you reach the surface with more serenity.</p><p>This mural is the feeling of freediving.</p></div></a>
+<a class="work" style="--ar:1.333" data-cap="Impossible Encounter" data-where="La Gomera, Canary Islands, Spain" data-gallery="images/impossible-encounter.jpg" tabindex="0"><div class="ph"><img src="images/impossible-encounter.jpg" alt="Impossible Encounter, La Gomera, Canary Islands, Spain" loading="lazy"></div><div class="cap"><b>Impossible Encounter</b><span>La Gomera, Canary Islands, Spain</span></div><div class="story"><p>When we pass each other, only a quick exchange of glances and a dreamy smile is possible. The other becomes the object of our fantasies, perfectly molded to our imagination. The ideal is shared, but the encounter remains impossible.</p><p>The entire upper section was painted on an extension pole, with roller and brushes taped to it.</p></div></a>
+<a class="work" style="--ar:0.647" data-cap="Deja que el mar te guíe" data-where="Utila, Honduras" data-gallery="images/deja.jpg|images/deja-process.jpg" tabindex="0"><div class="ph"><img src="images/deja.jpg" alt="Deja que el mar te guíe, Utila, Honduras" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Deja que el mar te guíe</b><span>Utila, Honduras</span></div><div class="story"><p>Inspired by the Xoloitzcuintli, the dogs that guide souls to the afterlife. Because the sea is so dear to her, it seemed natural that this guide through the trials of life would be a marine species. Especially in Utila, the Caribbean diving island.</p></div></a>
+<a class="work" style="--ar:1.333" data-cap="Dora María Téllez" data-where="Spot 13, Paris, France" data-gallery="images/dora.jpg|images/dora-sketch.jpg" tabindex="0"><div class="ph"><img src="images/dora.jpg" alt="Dora María Téllez, Spot 13, Paris, France" loading="lazy"><span class="more">2 photos</span></div><div class="cap"><b>Dora María Téllez</b><span>Spot 13, Paris, France</span></div><div class="story"><p>A historian, politician and former Nicaraguan guerrilla commander, discovered through the documentary <em>Latin America Under Influence</em>. Painting her portrait was Gaïa's way of resisting.</p></div></a>
+</div>
   </div>
 </section>
 
@@ -318,36 +319,65 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <div class="label">03 — Canvases</div>
+        <div class="label">04 — Canvases</div>
         <h2>Portraits in her style</h2>
       </div>
-      <p>Acrylic on canvas and cardboard. The gaze carries the emotion; the hair carries the place. Some pieces are available, ask about one.</p>
+      <p>Acrylic on canvas and cardboard. The gaze carries the emotion; the hair carries the place.</p>
     </div>
-    <div class="grid five reveal" id="canvasGrid">
-      <a class="work" data-cap="Abyssal gaze" data-where="Acrylic on cardboard" tabindex="0"><div class="ph"><img src="images/abyssal-gaze.jpg" alt="Abyssal gaze: a violet face with golden eyes and golden leaf hair on turquoise" loading="lazy"></div><div class="cap"><b>Abyssal gaze</b><span>Cardboard</span></div><div class="story"><p>Acrylic on cardboard.</p></div></a>
-      <a class="work" data-cap="Gaze" data-where="Acrylic on canvas" tabindex="0"><div class="ph"><img src="images/gaze.jpg" alt="Gaze: a blue face with golden eyes under seaweed hair" loading="lazy"></div><div class="cap"><b>Gaze</b><span>Canvas</span></div><div class="story"><p>Acrylic on canvas.</p></div></a>
-      <a class="work" data-cap="Red gaze" data-where="Acrylic on canvas" tabindex="0"><div class="ph"><img src="images/red-gaze.jpg" alt="Red gaze: a profile with red petal hair and small golden fish" loading="lazy"></div><div class="cap"><b>Red gaze</b><span>Canvas</span></div><div class="story"><p>Acrylic on canvas.</p></div></a>
-      <a class="work" data-cap="The scream" data-where="Acrylic on canvas" tabindex="0"><div class="ph"><img src="images/the-scream.jpg" alt="The scream: a blue face emerging from magenta petals at the water surface, fish below" loading="lazy"></div><div class="cap"><b>The scream</b><span>Canvas</span></div><div class="story"><p>Acrylic on canvas.</p></div></a>
-      <a class="work" data-cap="Turquoise nonchalance" data-where="Acrylic on canvas" tabindex="0"><div class="ph"><img src="images/turquoise-nonchalance.jpg" alt="Turquoise nonchalance: a violet profile with a flaming orange and purple flower for hair" loading="lazy"></div><div class="cap"><b>Turquoise nonchalance</b><span>Canvas</span></div><div class="story"><p>Acrylic on canvas.</p></div></a>
-    </div>
+<div class="just reveal">
+<a class="work" style="--ar:0.75" data-cap="Abyssal gaze" data-where="Acrylic on cardboard" data-gallery="images/abyssal-gaze.jpg" tabindex="0"><div class="ph"><img src="images/abyssal-gaze.jpg" alt="Abyssal gaze, Acrylic on cardboard" loading="lazy"></div><div class="cap"><b>Abyssal gaze</b><span>Acrylic on cardboard</span></div><div class="story"></div></a>
+<a class="work" style="--ar:0.639" data-cap="Gaze" data-where="Acrylic on canvas" data-gallery="images/gaze.jpg" tabindex="0"><div class="ph"><img src="images/gaze.jpg" alt="Gaze, Acrylic on canvas" loading="lazy"></div><div class="cap"><b>Gaze</b><span>Acrylic on canvas</span></div><div class="story"></div></a>
+<a class="work" style="--ar:0.562" data-cap="Red gaze" data-where="Acrylic on canvas" data-gallery="images/red-gaze.jpg" tabindex="0"><div class="ph"><img src="images/red-gaze.jpg" alt="Red gaze, Acrylic on canvas" loading="lazy"></div><div class="cap"><b>Red gaze</b><span>Acrylic on canvas</span></div><div class="story"></div></a>
+<a class="work" style="--ar:1.267" data-cap="The scream" data-where="Acrylic on canvas" data-gallery="images/the-scream.jpg" tabindex="0"><div class="ph"><img src="images/the-scream.jpg" alt="The scream, Acrylic on canvas" loading="lazy"></div><div class="cap"><b>The scream</b><span>Acrylic on canvas</span></div><div class="story"></div></a>
+<a class="work" style="--ar:0.838" data-cap="Turquoise nonchalance" data-where="Acrylic on canvas" data-gallery="images/turquoise-nonchalance.jpg" tabindex="0"><div class="ph"><img src="images/turquoise-nonchalance.jpg" alt="Turquoise nonchalance, Acrylic on canvas" loading="lazy"></div><div class="cap"><b>Turquoise nonchalance</b><span>Acrylic on canvas</span></div><div class="story"></div></a>
+</div>
   </div>
 </section>
 
-<section id="motion" class="alt">
+<section id="marine" class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <div class="label">04 — In motion</div>
+        <div class="label">05 — Marine life portraits</div>
+        <h2>Marine life portraits</h2>
+      </div>
+      <p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p>
+    </div>
+<div class="just reveal">
+<a class="work" style="--ar:0.796" data-cap="Sea turtle" data-where="Original on canvas" data-gallery="images/marine-turtle.jpg" tabindex="0"><div class="ph"><img src="images/marine-turtle.jpg" alt="Sea turtle, Original on canvas" loading="lazy"></div><div class="cap"><b>Sea turtle</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:0.738" data-cap="Seahorse" data-where="Original on canvas" data-gallery="images/marine-seahorse.jpg" tabindex="0"><div class="ph"><img src="images/marine-seahorse.jpg" alt="Seahorse, Original on canvas" loading="lazy"></div><div class="cap"><b>Seahorse</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:1.041" data-cap="Octopus" data-where="Original on canvas" data-gallery="images/marine-octopus.jpg" tabindex="0"><div class="ph"><img src="images/marine-octopus.jpg" alt="Octopus, Original on canvas" loading="lazy"></div><div class="cap"><b>Octopus</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:1.029" data-cap="Reef fish" data-where="Original on canvas" data-gallery="images/marine-reef-fish.jpg" tabindex="0"><div class="ph"><img src="images/marine-reef-fish.jpg" alt="Reef fish, Original on canvas" loading="lazy"></div><div class="cap"><b>Reef fish</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:0.526" data-cap="Squid" data-where="Original on canvas" data-gallery="images/marine-squid.jpg" tabindex="0"><div class="ph"><img src="images/marine-squid.jpg" alt="Squid, Original on canvas" loading="lazy"></div><div class="cap"><b>Squid</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:2.834" data-cap="Barracuda" data-where="Original on canvas" data-gallery="images/marine-barracuda.jpg" tabindex="0"><div class="ph"><img src="images/marine-barracuda.jpg" alt="Barracuda, Original on canvas" loading="lazy"></div><div class="cap"><b>Barracuda</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:0.662" data-cap="Diver" data-where="Original on canvas" data-gallery="images/marine-diver.jpg" tabindex="0"><div class="ph"><img src="images/marine-diver.jpg" alt="Diver, Original on canvas" loading="lazy"></div><div class="cap"><b>Diver</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:0.806" data-cap="Mask" data-where="Original on canvas" data-gallery="images/marine-mask.jpg" tabindex="0"><div class="ph"><img src="images/marine-mask.jpg" alt="Mask, Original on canvas" loading="lazy"></div><div class="cap"><b>Mask</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:0.909" data-cap="Underwater" data-where="Original on canvas" data-gallery="images/marine-underwater.jpg" tabindex="0"><div class="ph"><img src="images/marine-underwater.jpg" alt="Underwater, Original on canvas" loading="lazy"></div><div class="cap"><b>Underwater</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:0.862" data-cap="Egret" data-where="Original on canvas" data-gallery="images/marine-egret.jpg" tabindex="0"><div class="ph"><img src="images/marine-egret.jpg" alt="Egret, Original on canvas" loading="lazy"></div><div class="cap"><b>Egret</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:0.85" data-cap="Dolphin" data-where="Original on canvas" data-gallery="images/marine-dolphin.jpg" tabindex="0"><div class="ph"><img src="images/marine-dolphin.jpg" alt="Dolphin, Original on canvas" loading="lazy"></div><div class="cap"><b>Dolphin</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+<a class="work" style="--ar:1.125" data-cap="Monstera" data-where="Original on canvas" data-gallery="images/marine-monstera.jpg" tabindex="0"><div class="ph"><img src="images/marine-monstera.jpg" alt="Monstera, Original on canvas" loading="lazy"></div><div class="cap"><b>Monstera</b><span>Original on canvas</span></div><div class="story"><p>Original painting on durable canvas fabric (60% cotton and 40% polyester) featuring a coat of varnish that provides an impeccable finish.</p></div></a>
+</div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="label">06 — In motion</div>
         <h2>At work</h2>
       </div>
-      <p>Short clips from the sand, the scaffold and the street. Tap a video for sound.</p>
+      <p>Short clips from the scaffold, the beach and the studio. Tap a video for sound.</p>
     </div>
-    <div class="clips reveal" id="clips">
-      <figure class="clip"><video src="videos/clip-1.mp4" poster="videos/clip-1.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>The Flamingos, Holbox</figcaption></figure>
-      <figure class="clip"><video src="videos/clip-2.mp4" poster="videos/clip-2.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>Coral View conference room</figcaption></figure>
-      <figure class="clip"><video src="videos/clip-3.mp4" poster="videos/clip-3.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>The Captain, detail</figcaption></figure>
-      <figure class="clip square"><video src="videos/clip-4.mp4" poster="videos/clip-4.jpg" muted loop playsinline preload="metadata" controls></video><figcaption>Coral View dive shop, finished facade</figcaption></figure>
-    </div>
+<div class="clips reveal" id="clips">
+<figure class="clip"><video src="videos/clip-5.mp4" poster="videos/clip-5.jpg" muted loop playsinline preload="none" controls></video><figcaption>Signing the TreeTop reef, Roatán</figcaption></figure>
+<figure class="clip"><video src="videos/clip-1.mp4" poster="videos/clip-1.jpg" muted loop playsinline preload="none" controls></video><figcaption>The Flamingos, Holbox</figcaption></figure>
+<figure class="clip"><video src="videos/clip-2.mp4" poster="videos/clip-2.jpg" muted loop playsinline preload="none" controls></video><figcaption>Coral View conference room</figcaption></figure>
+<figure class="clip"><video src="videos/clip-6.mp4" poster="videos/clip-6.jpg" muted loop playsinline preload="none" controls></video><figcaption>Octopus, marine life portrait</figcaption></figure>
+<figure class="clip"><video src="videos/clip-7.mp4" poster="videos/clip-7.jpg" muted loop playsinline preload="none" controls></video><figcaption>A painted pub bathroom</figcaption></figure>
+<figure class="clip"><video src="videos/clip-3.mp4" poster="videos/clip-3.jpg" muted loop playsinline preload="none" controls></video><figcaption>The Captain, detail</figcaption></figure>
+<figure class="clip square"><video src="videos/clip-4.mp4" poster="videos/clip-4.jpg" muted loop playsinline preload="none" controls></video><figcaption>Coral View dive shop, finished facade</figcaption></figure>
+</div>
   </div>
 </section>
 
@@ -355,7 +385,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   <div class="wrap">
     <div class="proc-head reveal">
       <div>
-        <div class="label">05 — Commissioning a mural</div>
+        <div class="label">07 — How to get a mural</div>
         <h2>From a photo of your wall<br>to the last layer.</h2>
         <p class="muted" style="max-width:44ch;font-weight:300;margin-top:1rem">A mural is painted in layers, in a set order, so the light reads as one. That is why the sketch is agreed before the first brush touches the wall, and why a good brief at the start is most of the work.</p>
       </div>
@@ -375,25 +405,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   </div>
 </section>
 
-<section id="about" class="alt">
-  <div class="wrap about-grid">
-    <img class="reveal" src="images/gaia-door.jpg" alt="Gaïa standing in front of a violet door she painted">
-    <div class="reveal">
-      <div class="label">06 — About</div>
-      <h2>Franco-Argentine, self-taught, a sailor.</h2>
-      <p>Gaïa is a self-taught, Franco-Argentine multidisciplinary artist who paints large-scale murals and canvases. Her style is realistic, colourful and deeply linked to the aquatic world: she has always lived near the ocean, or on it, as a sailor. She works in acrylics with brushes, rollers and extension poles.</p>
-      <blockquote>“It is through the gaze that many emotions are transmitted. Painting is, for me, a language for sharing them.”</blockquote>
-      <p>She paints women most of all, and through a feminine perspective pays homage without sexualising the body or taking away its strength. Her deities wear hair of plants, flowers and algae, a symbiosis with nature we should all work with to protect it. Each one travels with a sea creature, its spiritual guide in this life and the next.</p>
-      <p>The people, colours and shapes of wherever she is inspire murals tied to that place. That is what gives her the legitimacy to paint everywhere she lives.</p>
-      <div class="places"><span>Utila</span><span>Holbox</span><span>Paris</span><span>La Gomera</span><span>Madeira</span><span>Casalvecchio</span></div>
-    </div>
-  </div>
-</section>
-
 <section id="contact">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <div class="label">07 — Contact</div>
+      <div class="label">08 — Contact</div>
       <h2>Got a wall in mind?</h2>
       <p class="lede">A mural, a canvas, a portrait, or just a hello. Gaïa answers on WhatsApp or by email, usually with a few questions and a first idea.</p>
       <ul class="contact-list">
@@ -424,6 +439,20 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   </div>
 </section>
 
+<section id="reviews" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="label">09 — Reviews</div>
+        <h2>Kind words</h2>
+      </div>
+      <p>Words from the people who live and work with her walls.</p>
+    </div>
+<div class="reviews-empty reveal"><p>The first reviews from her clients are on their way.</p></div>
+<div class="review-cta reveal"><div><h3>Worked with Gaïa?</h3><p class="muted">Tell others how it went. It takes two minutes, and she reads every one.</p></div><a class="btn" href="review.html">Leave a review</a></div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -433,6 +462,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
       <a href="https://www.instagram.com/gaia.pirateza/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://wa.me/50488034197" target="_blank" rel="noopener">WhatsApp</a>
       <a href="mailto:gaia.pirateza@gmail.com">Email</a>
+      <a href="review.html">Leave a review</a>
       <a href="#top">Top</a>
     </nav>
   </div>
@@ -440,7 +470,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork">
   <div class="lb-in">
-    <img id="lbImg" src="" alt="">
+    <div class="lb-main">
+      <img id="lbImg" src="" alt="">
+      <div class="thumbs" id="lbThumbs"></div>
+    </div>
     <div class="lb-text">
       <div class="label" id="lbWhere"></div>
       <h3 id="lbCap"></h3>
@@ -448,8 +481,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
       <div class="count" id="lbCount"></div>
     </div>
   </div>
-  <button type="button" class="prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <button type="button" class="next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button type="button" class="prev" id="lbPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="next" id="lbNext" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button>
   <button type="button" class="x" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div class="toast" id="toast">Copied</div>
@@ -487,20 +520,28 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px}
   /* videos play silently while on screen */
   var vids = Array.prototype.slice.call(document.querySelectorAll('#clips video'));
   if ('IntersectionObserver' in window) {
-    var vo = new IntersectionObserver(function(entries){ entries.forEach(function(e){ var v = e.target; if (e.isIntersecting && !reduce) { v.play().catch(function(){}); } else { v.pause(); } }); }, {threshold:.35});
+    var vo = new IntersectionObserver(function(entries){ entries.forEach(function(e){ var v = e.target; if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(function(){}); } else { v.pause(); } }); }, {threshold:.35});
     vids.forEach(function(v){ vo.observe(v); });
   }
   vids.forEach(function(v){ v.addEventListener('click', function(){ v.muted = false; }); });
 
-  /* lightbox with the story of each piece */
+  /* lightbox: each project opens with all its photos and its story */
   var items = Array.prototype.slice.call(document.querySelectorAll('.work, .diptych .dp'));
-  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbWhere = document.getElementById('lbWhere'), lbStory = document.getElementById('lbStory'), lbCount = document.getElementById('lbCount'), li = 0;
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbThumbs = document.getElementById('lbThumbs'), lbCap = document.getElementById('lbCap'), lbWhere = document.getElementById('lbWhere'), lbStory = document.getElementById('lbStory'), lbCount = document.getElementById('lbCount'), li = 0;
+  function photo(src, alt){ lbImg.src = src; lbImg.alt = alt; Array.prototype.forEach.call(lbThumbs.children, function(t){ t.classList.toggle('on', t.getAttribute('data-src') === src); }); }
   function show(i){
     li = (i + items.length) % items.length; var el = items[li], img = el.querySelector('img');
-    lbImg.src = img.getAttribute('src'); lbImg.alt = img.alt;
+    var gal = (el.getAttribute('data-gallery') || img.getAttribute('src')).split('|');
+    lbThumbs.innerHTML = '';
+    if (gal.length > 1) gal.forEach(function(src, k){
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-src', src); b.setAttribute('aria-label', 'Photo ' + (k + 1) + ' of ' + gal.length);
+      b.innerHTML = '<img src="' + src + '" alt="">'; b.addEventListener('click', function(){ photo(src, img.alt); }); lbThumbs.appendChild(b);
+    });
+    photo(gal[0], img.alt);
     lbCap.textContent = el.getAttribute('data-cap'); lbWhere.textContent = el.getAttribute('data-where') || (el.classList.contains('dp') ? 'Process' : '');
     var s = el.querySelector('.story'); lbStory.innerHTML = s ? s.innerHTML : '';
-    lbCount.textContent = (li + 1) + ' / ' + items.length;
+    var group = el.closest('.just'), list = group ? Array.prototype.slice.call(group.querySelectorAll('.work')) : [el];
+    lbCount.textContent = (list.indexOf(el) + 1) + ' / ' + list.length + (gal.length > 1 ? ' · ' + gal.length + ' photos' : '');
     lb.classList.add('open'); lb.scrollTop = 0; document.body.style.overflow = 'hidden';
   }
   function hide(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
